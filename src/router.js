@@ -4,7 +4,6 @@ import multer from 'multer';
 import fs from 'node:fs';
 import path from 'node:path';
 import * as utils from './albumHandler.js';
-import * as utilsongs from './songHandler.js';
 
 const router = express.Router();
 
@@ -18,99 +17,94 @@ const upload = multer({ storage });
 
 
 
-/* CREATION OF DATABASE ON MONGO DB IF NOT FOUND*/
+/* CREATION OF DATABASE ON MONGO DB IF NOT FOUND --------------------------------------------------*/
+  const client = new MongoClient('mongodb://127.0.0.1:27017');
 
-const client = new MongoClient('mongodb://127.0.0.1:27017');
+  await client.connect();
 
-await client.connect();
+  const db = client.db('recordScratch');
+  const albumVault = db.collection('albumVault');
+  const songVault = db.collection('songVault');
 
-const db = client.db('recordScratch');
-const albumVault = db.collection('albumVault');
-const songVault = db.collection('songVault');
+  const documentCount = await albumVault.countDocuments();  
+  if (documentCount === 0) {
 
-const documentCount = await albumVault.countDocuments();  
-if (documentCount === 0) {
+    let jsonData = fs.readFileSync('./public/resources/database_initials/albumVault.json','utf-8');
+    let data = JSON.parse(jsonData);
 
-  let jsonData = fs.readFileSync('./public/resources/database_initials/albumVault.json','utf-8');
-  let data = JSON.parse(jsonData);
+    await albumVault.insertMany(data);
 
-  await albumVault.insertMany(data);
-
-  console.log("Initial albums inserted");
-}
-/* ------------------------------------------------- */
-
-const documentCounts = await songVault.countDocuments();
-if (documentCounts === 0) {
-  let jsonData = fs.readFileSync('./public/resources/database_initials/songVault.json','utf-8');
-  let data = JSON.parse(jsonData);
-
-  await songVault.insertMany(data);
-  console.log("Initial songs inserted");
-}
-
-function validateSong(body) {
-  const title = body.title?.trim();
-  const runtime = body.runtime?.trim();
-  const bpm = parseInt(body.bpm);
-  const number = parseInt(body.number);
-
-  if (!title || title.length > 50) {
-    return { error: "Title is required and can't exceed 50 characters" };
+    console.log("Initial albums inserted");
   }
-  if (!/^[0-9]{1,2}:[0-5][0-9]$/.test(runtime ?? '')) {
-    return { error: 'Duration must be in format X:YY with YY being equal or less than 60' };
+/*-----------------------------------------------------------------------------------------------*/
+
+
+
+/* INSERTION OF DEFAULT DATA IF DATABASE IS EMPTY ----------------------------------------------*/
+  const documentCounts = await songVault.countDocuments();
+  if (documentCounts === 0) {
+    let jsonData = fs.readFileSync('./public/resources/database_initials/songVault.json','utf-8');
+    let data = JSON.parse(jsonData);
+
+    await songVault.insertMany(data);
+    console.log("Initial songs inserted");
   }
-  if (Number.isNaN(bpm) || bpm < 40 || bpm > 240) {
-    return { error: 'BPM must be a number betwen 40 and 240' };
-  }
-  if (Number.isNaN(number) || number < 1) {
-    return { error: 'Song number must be at least 1' };
+/*----------------------------------------------------------------------------------------------*/
+
+
+
+/* CREATED SONGS VALIDATION -----------------------------------------------------------------*/
+  function validateSong(body) {
+    const title = body.title?.trim();
+    const runtime = body.runtime?.trim();
+    const bpm = parseInt(body.bpm);
+    const number = parseInt(body.number);
+
+    if (!title || title.length > 50) {
+      return { error: "Title is required and can't exceed 50 characters" };
+    }
+    if (!/^[0-9]{1,2}:[0-5][0-9]$/.test(runtime ?? '')) {
+      return { error: 'Duration must be in format X:YY with YY being equal or less than 60' };
+    }
+    if (Number.isNaN(bpm) || bpm < 40 || bpm > 240) {
+      return { error: 'BPM must be a number betwen 40 and 240' };
+    }
+    if (Number.isNaN(number) || number < 1) {
+      return { error: 'Song number must be at least 1' };
+    }
+
+    return { data: { title, runtime, bpm, number } };
   }
 
-  return { data: { title, runtime, bpm, number } };
-}
-
-function renderError(res, status, message, backUrl = '/home/1') {
-  return res.status(status).render('error', { status, message, backUrl });
-}
-
+  function renderError(res, status, message, backUrl = '/home/1') {
+    return res.status(status).render('error', { status, message, backUrl });
+  }
+/*-----------------------------------------------------------------------------------------*/
 
 
 
 router.get('/home/:page', async (req,res) => {
 
-  /* START OF DATABASE OPERATIONS -------------------- */
+  /* GET MAX PAGES -------------------------------------------------------- */
+    let dbLenght = await  albumVault.countDocuments();
+    let maxPages = Math.trunc(dbLenght / 6); //To get the integer division
+    if ( (dbLenght % 6) !== 0) {
+      maxPages++
+    }
+    console.log(`Number of albums: ${dbLength}`);
+    console.log(`Max pages = ${maxPages}`);
+  /*------------------------------------------------------------------------*/
 
-  let albumList = await utils.getAlbumList(albumVault);
-  let albumArray = [];
-  for (let name of albumList) {
-    let album = await utils.getAlbum(albumVault, name);
-    albumArray.push(album);
-  }
 
-/* END OF DATABASE OPERATIONS -------------------- */
+  /* PAGINATION FORMATTING -------------------------------------------------------------------------*/
+    let currentPage = Number.parseInt(req.params.page,10);
+    let pagesArray = [];
+    for (let i = 1; i <= maxPages; i++) {
+      pagesArray.push({number: i, current: currentPage == i});
+    }
+    let shownAlbumsArray = await albumVault.find().skip((currentPage-1) * 6).limit(6).toArray();
+ /*-------------------------------------------------------------------------------------------------*/
 
-/* START OF PAGINATION OPERATIONS -------------------- */
-
-  let maxPages = 0;
-  let aux = Math.trunc(albumArray.length / 6); //To get the integer division
-  if ( (albumArray.length % 6) !== 0) {
-    aux++;
-  }
-  maxPages = aux;
-/* END OF PAGINATION OPERATIONS -------------------- */
-
-  let currentPage = Number.parseInt(req.params.page,10);
-  let maxAlbumIndex = (currentPage * 6) -1;
-  let firstAlbumIndex = maxAlbumIndex - 5;
-
-  const shownAlbumsArray = albumArray.slice(firstAlbumIndex, maxAlbumIndex + 1);
-
-  let pagesArray = [];
-  for (let i = 1; i <= maxPages; i++) {
-    pagesArray.push({number: i, current: currentPage == i});
-  }
 
   res.render('home', {
     home: true,
@@ -130,12 +124,11 @@ router.get('/home/:page', async (req,res) => {
 
 router.get('/home', async (req,res) => {
 
-  let name = req.query.search;
-  let album = await utils.getAlbum(albumVault, name);
+  let reqName = req.query.search.toLowerCase();
+  let album = await albumVault.findOne({lowerCaseName: reqName});
 
-  let genre = req.query.genre;
-  
-  let albumsArray = await utils.getAlbumByGenre(albumVault, genre);
+  let reqGenre = req.query.genre;
+  let albumsArray = await albumVault.find({genre: reqGenre}).toArray();
 
   let shownAlbumsArray = [];
 
@@ -145,8 +138,6 @@ router.get('/home', async (req,res) => {
   else if (albumsArray) 
     for (let album of albumsArray) 
       shownAlbumsArray.push(album);
-  
-
 
   res.render('home', {
     home: true,
@@ -195,10 +186,9 @@ router.post('/new_element', upload.single('cover'), async (req, res) => {
   const result = await albumVault.insertOne({
     ...data,
     cover: req.file.filename,
-    releaseDate: utils.swapDateFormat(data.releaseDate)
+    releaseDate: utils.swapDateFormat(data.releaseDate),
+    lowerCaseName: data.name.toLowerCase()
   });
-
-  await albumVault.updateOne({ name: 'albumList' }, { $push: { list: data.name } });
 
   renderMessage(res, 200, 'Album created', `The album "${data.name}" has been created successfully.`, [
     { url: `/detail/${result.insertedId}`, text: 'View album' },

@@ -1,6 +1,7 @@
 [
     {
       "name": "HALO",
+      "lowerCaseName": "halo",
       "author": "Tiffany Day",
       "genre": "hyperpop",
       "cover": "halo.jpg",
@@ -11,6 +12,7 @@
     },
     {
       "name": "Soft Error",
+      "lowerCaseName": "soft error",
       "author": "Yves",
       "genre": "k-pop",
       "cover": "soft_error.jpg",
@@ -20,21 +22,8 @@
       "description": "Soft error is the third extended play by South Korean singer Yves, among tracks, it feautures singer suchs as PinkPantheress and Bratty. Coming from a k-pop background with her beginings as a member of korean girlband Loona, with Soft Error, Yves dives into a more electronic inclined sound, tought preserving it's unique k-pop charm."
     },
     {
-      "name": "albumList",
-      "list": [
-        "HALO",
-        "Different World",
-        "Soft Error",
-        "Whatever People Say I Am, That's What I'm Not",
-        "Man's Best Friend",
-        "El Mañana No Es Nada...",
-        "Un Verano Sin Ti",
-        "The Last",
-        "17"
-      ]
-    },
-    {
       "name": "Whatever People Say I Am, That's What I'm Not",
+      "lowerCaseName": "whatever people say i am, that's what i'm not",
       "author": "Arctic Monkeys",
       "genre": "rock",
       "cover": "wpsiatwin.jpg",
@@ -45,6 +34,7 @@
     },
     {
       "name": "Man's Best Friend",
+      "lowerCaseName": "man's best friend",
       "author": "Sabrina Carpenter",
       "genre": "pop",
       "cover": "mans_best_friend_bonus.jpg",
@@ -55,6 +45,7 @@
     },
     {
       "name": "El Mañana No Es Nada...",
+      "lowerCaseName": "el mañana no es nada...",
       "author": "The Gluttonys",
       "genre": "rock",
       "cover": "el_mañana_no_es_nada.jpg",
@@ -65,6 +56,7 @@
     },
     {
       "name": "Different World",
+      "lowerCaseName": "different world",
       "author": "Alan Walker",
       "genre": "EDM",
       "cover": "different_world.jpg",
@@ -75,6 +67,7 @@
     },
     {
       "name": "The Last",
+      "lowerCaseName": "the last",
       "author": "Aventura",
       "genre": "bachata",
       "cover": "the_last.jpg",
@@ -85,6 +78,7 @@
     },
     {
       "name": "17",
+      "lowerCaseName": "17",
       "author": "XXXTentacion",
       "genre": "rap",
       "cover": "17.jpg",
@@ -95,6 +89,7 @@
     },
     {
       "name": "Un Verano Sin Ti",
+      "lowerCaseName": "un verano sin ti",
       "author": "Bad Bunny",
       "genre": "reggaeton",
       "cover": "un_verano_sin_ti.jpg",
