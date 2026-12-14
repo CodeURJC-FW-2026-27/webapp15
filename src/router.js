@@ -26,7 +26,7 @@ const upload = multer({ storage });
   const albumVault = db.collection('albumVault');
   const songVault = db.collection('songVault');
 
-  const documentCount = await albumVault.countDocuments();  
+  let documentCount = await albumVault.countDocuments();  
   if (documentCount === 0) {
 
     let jsonData = fs.readFileSync('./public/resources/database_initials/albumVault.json','utf-8');
@@ -34,10 +34,9 @@ const upload = multer({ storage });
 
     await albumVault.insertMany(data);
 
-    const documentCount = await albumVault.countDocuments();
-
     console.log("Initial albums inserted");
   }
+  documentCount = await albumVault.countDocuments();
 /*-----------------------------------------------------------------------------------------------*/
 
 
