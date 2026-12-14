@@ -34,6 +34,8 @@ const upload = multer({ storage });
 
     await albumVault.insertMany(data);
 
+    const documentCount = await albumVault.countDocuments();
+
     console.log("Initial albums inserted");
   }
 /*-----------------------------------------------------------------------------------------------*/
@@ -41,8 +43,7 @@ const upload = multer({ storage });
 
 
 /* INSERTION OF DEFAULT DATA IF DATABASE IS EMPTY ----------------------------------------------*/
-  const documentCounts = await songVault.countDocuments();
-  if (documentCounts === 0) {
+  if (documentCount === 0) {
     let jsonData = fs.readFileSync('./public/resources/database_initials/songVault.json','utf-8');
     let data = JSON.parse(jsonData);
 
@@ -86,12 +87,11 @@ const upload = multer({ storage });
 router.get('/home/:page', async (req,res) => {
 
   /* GET MAX PAGES -------------------------------------------------------- */
-    let dbLenght = await  albumVault.countDocuments();
-    let maxPages = Math.trunc(dbLenght / 6); //To get the integer division
-    if ( (dbLenght % 6) !== 0) {
+    let maxPages = Math.trunc(documentCount / 6); //To get the integer division
+    if ( (documentCount % 6) !== 0) {
       maxPages++
     }
-    console.log(`Number of albums: ${dbLength}`);
+    console.log(`Number of albums: ${documentCount}`);
     console.log(`Max pages = ${maxPages}`);
   /*------------------------------------------------------------------------*/
 
@@ -124,25 +124,32 @@ router.get('/home/:page', async (req,res) => {
 
 router.get('/home', async (req,res) => {
 
-  let reqName = req.query.search.toLowerCase();
-  let album = await albumVault.findOne({lowerCaseName: reqName});
-
   let reqGenre = req.query.genre;
-  let albumsArray = await albumVault.find({genre: reqGenre}).toArray();
+  let albumsArray = await albumVault.find({genre: reqGenre}).toArray(); 
 
   let shownAlbumsArray = [];
 
-  if (album)
-    shownAlbumsArray.push(album);
-  
-  else if (albumsArray) 
+  if (albumsArray.length > 0) {
     for (let album of albumsArray) 
+      shownAlbumsArray.push(album)
+    console.log(`Found ${shownAlbumsArray.length} matching genre: ${reqGenre}`);
+  }
+  else {
+    let reqName = req.query.search.toLowerCase();
+    let album = await albumVault.findOne({lowerCaseName: reqName});
+    
+    if (album) {
       shownAlbumsArray.push(album);
+      console.log(`Found Album Match: ${reqName}`);
+    }
+    else 
+      console.log(`Nothing found matching: ${reqName}`);
+  }
 
   res.render('home', {
     home: true,
     shownAlbumsArray,
-    found:(album) || (albumsArray),
+    found: shownAlbumsArray,
     searchPage: true
   });
 });
