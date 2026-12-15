@@ -274,7 +274,6 @@ if (!album) {
 
   const songs = await songVault
     .find({album:album.name})
-    .sort({number:1})
     .toArray();
 
   res.render('detail', { album, songs });
@@ -285,21 +284,21 @@ router.post('/detail/:id/songs', async (req, res) => {
     console.log('POST recibido', req.params.id, req.body);
 
       if (!ObjectId.isValid(req.params.id)) {
-    return renderError(res, 404, 'Album not found','/home/1');
-  }
+        return renderError(res, 404, 'Album not found','/home/1');
+      }
 
     const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
 
     if (!album) {
-    return renderError(res, 404, 'Album not found','/home/1');
-  }
+      return renderError(res, 404, 'Album not found','/home/1');
+    }
 
     const { title, bpm, runtime, number } = req.body;
 
     const { error, data } = validateSong(req.body);
        if (error) {
-      return renderError(res, 400, error, `/detail/${req.params.id}`);
-    }
+        return renderError(res, 400, error, `/detail/${req.params.id}`);
+      }
 
     const duplicated = await songVault.findOne({ album: album.name, number: data.number });
       if (duplicated) {
@@ -320,12 +319,12 @@ router.post('/detail/:id/songs', async (req, res) => {
 /*delete song*/
 router.get('/detail/:id/songs/:songId/delete/confirm', async (req, res) => {
     if (!ObjectId.isValid(req.params.id) || !ObjectId.isValid(req.params.songId)) {
-        return renderError(res, 404, 'Canción no encontrada');
+      return renderError(res, 404, 'Canción no encontrada');
     }
 
     const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
     if (!album) {
-        return renderError(res, 404, 'Álbum no encontrado');
+      return renderError(res, 404, 'Álbum no encontrado');
     }
 
     const song = await songVault.findOne({
@@ -333,7 +332,7 @@ router.get('/detail/:id/songs/:songId/delete/confirm', async (req, res) => {
         album: album.name
     });
     if (!song) {
-        return renderError(res, 404, 'Canción no encontrada', `/detail/${req.params.id}`);
+      return renderError(res, 404, 'Canción no encontrada', `/detail/${req.params.id}`);
     }
 
     res.render('confirmdeletesong', {
@@ -346,32 +345,32 @@ router.get('/detail/:id/songs/:songId/delete/confirm', async (req, res) => {
 router.post('/detail/:id/songs/:songId/delete', async (req, res) => {
 
  if (!ObjectId.isValid(req.params.songId)) {
-        return renderError(res,404,'Song not found',`/detail/${req.params.id}`);
-    }
+    return renderError(res,404,'Song not found',`/detail/${req.params.id}`);
+  }
 
-    await songVault.deleteOne({ _id: new ObjectId(req.params.songId) });
+  await songVault.deleteOne({ _id: new ObjectId(req.params.songId) });
 
-    res.redirect(`/detail/${req.params.id}`);
+  res.redirect(`/detail/${req.params.id}`);
 });
 
 /*edit song*/
 router.get('/detail/:id/songs/:songId/edit', async (req, res) => {
 
-if (!ObjectId.isValid(req.params.songId)) {
-        return renderError(res,404,'Song not found',`/detail/${req.params.id}`);
-    }
+  if (!ObjectId.isValid(req.params.songId)) {
+    return renderError(res,404,'Song not found',`/detail/${req.params.id}`);
+  }
 
-    const song = await songVault.findOne({ _id: new ObjectId(req.params.songId) });
+  const song = await songVault.findOne({ _id: new ObjectId(req.params.songId) });
 
-    if (!song) {
-        return renderError(res,404,'Song not found',`/detail/${req.params.id}`);
-    }
+  if (!song) {
+    return renderError(res,404,'Song not found',`/detail/${req.params.id}`);
+  }
 
-    res.render('editSong', {
-        ...song,
-        songId: song._id.toString(),
-        album_Id: req.params.id
-    });
+  res.render('editSong', {
+    ...song,
+    songId: song._id.toString(),
+    album_Id: req.params.id
+  });
 });
 
 router.post('/detail/:id/songs/:songId/edit/confirm', async (req, res) => {
@@ -394,15 +393,6 @@ router.post('/detail/:id/songs/:songId/edit/confirm', async (req, res) => {
     const { error, data } = validateSong(req.body);
     if (error) {
         return renderError(res, 400, error, editUrl);
-    }
-
-    const duplicated = await songVault.findOne({
-        album: album.name,
-        number: data.number,
-        _id: { $ne: song._id }
-    });
-    if (duplicated) {
-        return renderError(res, 400, 'There is a song with the same number in this album already', editUrl);
     }
 
     res.render('confirmeditsong', {
@@ -431,15 +421,6 @@ router.post('/detail/:id/songs/:songId/edit', async (req, res) => {
     }
 
     const songId = new ObjectId(req.params.songId);
-
-    const duplicated = await songVault.findOne({
-        album: album.name,
-        number: data.number,
-        _id: { $ne: songId }
-    });
-    if (duplicated) {
-        return renderError(res, 400, 'There is a song with the same number in this album already', editUrl);
-    }
 
     await songVault.updateOne(
         { _id: songId, album: album.name },
