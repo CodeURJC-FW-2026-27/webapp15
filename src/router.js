@@ -36,7 +36,7 @@ const upload = multer({ storage });
 
     await albumVault.insertMany(data);
 
-    console.log("Initial albums inserted");
+    console.log("Initial albums inserted to database");
   }
   albumsDocumentCount = await albumVault.countDocuments();
 
@@ -45,7 +45,7 @@ const upload = multer({ storage });
     let data = JSON.parse(jsonData);
 
     await songVault.insertMany(data);
-    console.log("Initial songs inserted");
+    console.log("Initial songs inserted to database");
   }
   songsDocumentCount = await songVault.countDocuments();
 /*-----------------------------------------------------------------------------------------------*/
@@ -128,7 +128,7 @@ router.get('/home', async (req,res) => {
   if (albumsArray.length > 0) {
     for (let album of albumsArray) 
       shownAlbumsArray.push(album)
-    console.log(`Found ${shownAlbumsArray.length} matching genre: ${reqGenre}`);
+    console.log(`Found ${shownAlbumsArray.length} album(s) matching genre = ${reqGenre}`);
   }
   else if (req.query.search) {
     let reqName = req.query.search.toLowerCase();
@@ -136,10 +136,10 @@ router.get('/home', async (req,res) => {
     
     if (album) {
       shownAlbumsArray.push(album);
-      console.log(`Found Album Match: ${reqName}`);
+      console.log(`Found match with name = ${reqName}`);
     }
     else 
-      console.log(`Nothing found matching: ${reqName}`);
+      console.log(`No match found with name = ${reqName}`);
   }
 
   res.render('home', {
