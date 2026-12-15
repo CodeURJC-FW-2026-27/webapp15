@@ -26,8 +26,10 @@ const upload = multer({ storage });
   const albumVault = db.collection('albumVault');
   const songVault = db.collection('songVault');
 
-  let documentCount = await albumVault.countDocuments();  
-  if (documentCount === 0) {
+  let albumsDocumentCount = await albumVault.countDocuments();  
+  let songsDocumentCount = await songVault.countDocuments();
+
+  if (albumsDocumentCount === 0) {
 
     let jsonData = fs.readFileSync('./public/resources/database_initials/albumVault.json','utf-8');
     let data = JSON.parse(jsonData);
@@ -36,19 +38,22 @@ const upload = multer({ storage });
 
     console.log("Initial albums inserted");
   }
-  documentCount = await albumVault.countDocuments();
-/*-----------------------------------------------------------------------------------------------*/
+  albumsDocumentCount = await albumVault.countDocuments();
 
-
-
-/* INSERTION OF DEFAULT DATA IF DATABASE IS EMPTY ----------------------------------------------*/
-  if (documentCount === 0) {
+  if (songsDocumentCount === 0) {
     let jsonData = fs.readFileSync('./public/resources/database_initials/songVault.json','utf-8');
     let data = JSON.parse(jsonData);
 
     await songVault.insertMany(data);
     console.log("Initial songs inserted");
   }
+  songsDocumentCount = await songVault.countDocuments();
+/*-----------------------------------------------------------------------------------------------*/
+
+
+
+/* INSERTION OF DEFAULT DATA IF DATABASE IS EMPTY ----------------------------------------------*/
+  
 /*----------------------------------------------------------------------------------------------*/
 
 
@@ -86,11 +91,11 @@ const upload = multer({ storage });
 router.get('/home/:page', async (req,res) => {
 
   /* GET MAX PAGES -------------------------------------------------------- */
-    let maxPages = Math.trunc(documentCount / 6); //To get the integer division
-    if ( (documentCount % 6) !== 0) {
+    let maxPages = Math.trunc(albumsDocumentCount / 6); //To get the integer division
+    if ( (albumsDocumentCount % 6) !== 0) {
       maxPages++
     }
-    console.log(`Number of albums: ${documentCount}`);
+    console.log(`Number of albums: ${albumsDocumentCount}`);
     console.log(`Max pages = ${maxPages}`);
   /*------------------------------------------------------------------------*/
 
