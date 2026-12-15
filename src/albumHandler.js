@@ -60,11 +60,6 @@ export async function validateAlbum(albumVault, body, file, { excludeId = null, 
     errors.releaseDate = 'The date must be between 1900 and today';
   }
 
-  const songNumber = Number(body.songNumber);
-  if (body.songNumber === '' || !Number.isInteger(songNumber) || songNumber < 1 || songNumber > 100) {
-    errors.songNumber = 'Enter an integer between 1 and 100';
-  }
-
   const description = (body.description || '').trim();
   if (description.length < 50 || description.length > 500) {
     errors.description = 'The description must be between 50 and 500 characters';
@@ -76,5 +71,5 @@ export async function validateAlbum(albumVault, body, file, { excludeId = null, 
     errors.cover = 'You must upload a cover';
   }
 
-  return { errors, data: { name, author, genre, leadSingle, releaseDate, songNumber, description } };
+  return { errors, data: { name, author, genre, leadSingle, releaseDate, description } };
 }

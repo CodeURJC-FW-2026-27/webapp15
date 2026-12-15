@@ -23,7 +23,4 @@ export function getAlbum(song) {
   return song.album;
 }
 
-export function getNumber(song) {
-  return song.number;
-}
 

@@ -68,9 +68,6 @@ const upload = multer({ storage });
     if (Number.isNaN(bpm) || bpm < 40 || bpm > 240) {
       return { error: 'BPM must be a number betwen 40 and 240' };
     }
-    if (Number.isNaN(number) || number < 1) {
-      return { error: 'Song number must be at least 1' };
-    }
 
     return { data: { title, runtime, bpm, number } };
   }
@@ -285,23 +282,17 @@ router.post('/detail/:id/songs', async (req, res) => {
       return renderError(res, 404, 'Album not found','/home/1');
     }
 
-    const { title, bpm, runtime, number } = req.body;
+    const { title, bpm, runtime } = req.body;
 
     const { error, data } = validateSong(req.body);
        if (error) {
         return renderError(res, 400, error, `/detail/${req.params.id}`);
       }
 
-    const duplicated = await songVault.findOne({ album: album.name, number: data.number });
-      if (duplicated) {
-      return renderError(res, 400, 'There is a song with the same number in this album already', `/detail/${req.params.id}`);
-    }
-
     await songVault.insertOne({
         title: title.trim(),
         bpm: parseInt(bpm),
         runtime: runtime.trim(),
-        number: parseInt(number),
         album: album.name
     });
 
