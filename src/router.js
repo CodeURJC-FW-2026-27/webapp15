@@ -52,12 +52,6 @@ const upload = multer({ storage });
 
 
 
-/* INSERTION OF DEFAULT DATA IF DATABASE IS EMPTY ----------------------------------------------*/
-  
-/*----------------------------------------------------------------------------------------------*/
-
-
-
 /* CREATED SONGS VALIDATION -----------------------------------------------------------------*/
   function validateSong(body) {
     const title = body.title?.trim();
@@ -95,8 +89,6 @@ router.get('/home/:page', async (req,res) => {
     if ( (albumsDocumentCount % 6) !== 0) {
       maxPages++
     }
-    console.log(`Number of albums: ${albumsDocumentCount}`);
-    console.log(`Max pages = ${maxPages}`);
   /*------------------------------------------------------------------------*/
 
 
@@ -138,7 +130,7 @@ router.get('/home', async (req,res) => {
       shownAlbumsArray.push(album)
     console.log(`Found ${shownAlbumsArray.length} matching genre: ${reqGenre}`);
   }
-  else {
+  else if (req.query.search) {
     let reqName = req.query.search.toLowerCase();
     let album = await albumVault.findOne({lowerCaseName: reqName});
     

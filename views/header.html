@@ -32,9 +32,10 @@
                     <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
                 </form>
 
-                <form action="/home" >
+                <form action="/home" default="blank">
                         <div class="field genreFilter">
-                            <select id="select" name="genre" class="form-control">
+                            <select id="select" name="genre" class="form-control" style="font-size: 0.8rem;" selected="none">
+                            <option value="none"> </option>
                             <option value="hyperpop">Hyperpop</option>
                             <option value="EDM">EDM</option>
                             <option value="k-pop">K-pop</option>
