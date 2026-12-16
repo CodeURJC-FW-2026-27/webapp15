@@ -108,10 +108,10 @@ The data's categorization will be primarily organised as follows:
 
 ### Execution Instructions
  1. **Open terminal in the project root folder**
- 2. **(If not installed) Install MongoDB Community Server:** Run the following command `winget install -e --id MongoDB.Server --silent --accept-package-agreements --accept-source-agreements`
- 3. **(If not installed) Install Node.js LTS:** Run the following command `winget install -e --id OpenJS.NodeJS.LTS`
+ 2. **(If not installed) Install MongoDB Community Server:** Run the following command `winget install -e --id MongoDB.Server --silent --accept-package-agreements --accept-source-agreements`, accept any popup windows that may show and wait for installation to complete
+ 3. **(If not installed) Install Node.js LTS:** Run the following command `winget install -e --id OpenJS.NodeJS.LTS`, accept any popup windows that may show and wait for installation to complete
  4. **Close and Reopen the terminal**
- 5. **Verify installations:** Run the following commands, one after the other `node --version` and `npm --version`. If any of these fail refer to step 3.
+ 5. **Verify installations:** Run the following commands, one after the other `node --version` and `dir "C:\Program Files\MongoDB\Server"`. If any of these fail refer to step 2.
  6. **Verify the MongoDB sevice:** Run the following command `sc query MongoDB`. If MongoDB is not running, open CMD as administrator on the same project folder and execute `net start MongoDB`
  7. **Install the project Dependencies:** From the project root folder run the following command `npm install`
  8. **Start Web App:** Run the folowwing command `npm start`

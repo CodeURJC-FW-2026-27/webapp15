@@ -105,10 +105,6 @@
                             <label for="Sruntime" class="songformd">Song runtime:</label><br>
                             <input type="text" id="Sruntime" name="runtime" placeholder="Duration (e.g., 3:45)" pattern="[0-9]{1,2}:[0-5][0-9]" title="incorrect format. pattern is m:ss, e.g., 3:45" maxlength="5" required><br>
                             
-
-                            <label for="Snumero" class="songformd">Song number:</label><br>
-                            <input type="number" id="Snumero" name="number" placeholder="Number in the album" min="1" required><br>
-
                             <label for="Sbpm" class="songformd">Song BPM: <output id="bpmValue">120</output></label><br>
                             <input type="range" id="Sbpm" name="bpm" min="40" max="240" value="120" step="1" oninput="document.getElementById('bpmValue').textContent=this.value"><br>
                             

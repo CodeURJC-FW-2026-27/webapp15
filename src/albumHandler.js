@@ -8,7 +8,8 @@ export const GENRES = [
   { value: 'pop', label: 'Pop' },
   { value: 'rap', label: 'Rap' },
   { value: 'bachata', label: 'Bachata' },
-  { value: 'reggaeton', label: 'Reggaetón' }
+  { value: 'reggaeton', label: 'Reggaetón' },
+  {value: 'vocaloid', label: 'Vocaloid'}
 ];
 
 
