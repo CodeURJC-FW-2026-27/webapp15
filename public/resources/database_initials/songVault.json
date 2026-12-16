@@ -1,9 +1,9 @@
 [
-    {
-    "title": "The Explanation",
-    "runtime": "0:50",
-    "bpm": "80",
-    "album": "17"
+  {
+  "title": "The Explanation",
+  "runtime": "0:50",
+  "bpm": "80",
+  "album": "17"
   },
   {
     "title": "Jocelyn Flores",
@@ -706,5 +706,83 @@
   "runtime": "5:31",
   "bpm": "137",
   "album": "Whatever People Say I Am, That's What I'm Not"
+},
+{
+  "title":"FREELY TOMORROW",
+  "runtime":"4:00",
+  "bpm":"129",
+  "album":"グレイテスト・アイドル (Greatest Idol)"
+},
+{
+  "title":"アゲアゲアゲイン (Age Age Again)",
+  "runtime":"3:42",
+  "bpm":"175",
+  "album":"グレイテスト・アイドル (Greatest Idol)"
+},
+{
+  "title":"愛Dee (ID)",
+  "runtime":"4:48",
+  "bpm":"128",
+  "album":"グレイテスト・アイドル (Greatest Idol)"
+},
+{
+  "title":"ビバハピ (Viva happy)",
+  "runtime":"3:35",
+  "bpm":"148",
+  "album":"グレイテスト・アイドル (Greatest Idol)"
+},
+{
+  "title":"Bye Bye Blue Memory",
+  "runtime":"3:45",
+  "bpm":"132",
+  "album":"グレイテスト・アイドル (Greatest Idol)"
+},
+{
+  "title":"Aizu〜会津〜",
+  "runtime":"4:49",
+  "bpm":"79",
+  "album":"グレイテスト・アイドル (Greatest Idol)"
+},
+{
+  "title":"イージーデンス (Easy Dance)",
+  "runtime":"4:49",
+  "bpm":"115",
+  "album":"グレイテスト・アイドル (Greatest Idol)"
+},
+{
+  "title":"悲しみは愛情のように (Sorrow is like Love)",
+  "runtime":"4:21",
+  "bpm":"176",
+  "album":"グレイテスト・アイドル (Greatest Idol)"
+},
+{
+  "title":"短気呑気男子 (Short-Tempered, Carefree Boy)",
+  "runtime":"3:56",
+  "bpm":"119",
+  "album":"グレイテスト・アイドル (Greatest Idol)"
+},
+{
+  "title":"アイドルを咲かせ (Let the Idol Bloom)",
+  "runtime":"3:55",
+  "bpm":"180",
+  "album":"グレイテスト・アイドル (Greatest Idol)"
+},
+{
+  "title":"Believe (ver.HD)",
+  "runtime":"4:12",
+  "bpm":"125",
+  "album":"グレイテスト・アイドル (Greatest Idol)"
+},
+{
+  "title":"シティー・ボーイ (City Boy)",
+  "runtime":"3:19",
+  "bpm":"168",
+  "album":"グレイテスト・アイドル (Greatest Idol)"
+},
+{
+  "title":"Birthday Song for ミク",
+  "runtime":"4:21",
+  "bpm":"105",
+  "album":"グレイテスト・アイドル (Greatest Idol)"
 }
-  ]
+]
