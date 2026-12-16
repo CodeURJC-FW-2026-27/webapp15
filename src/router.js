@@ -59,9 +59,6 @@ const upload = multer({ storage });
     const bpm = parseInt(body.bpm);
     const number = parseInt(body.number);
 
-    if (!title || title.length > 50) {
-      return { error: "Title is required and can't exceed 50 characters" };
-    }
     if (!/^[0-9]{1,2}:[0-5][0-9]$/.test(runtime ?? '')) {
       return { error: 'Duration must be in format X:YY with YY being equal or less than 60' };
     }
@@ -302,12 +299,12 @@ router.post('/detail/:id/songs', async (req, res) => {
 /*delete song*/
 router.get('/detail/:id/songs/:songId/delete/confirm', async (req, res) => {
     if (!ObjectId.isValid(req.params.id) || !ObjectId.isValid(req.params.songId)) {
-      return renderError(res, 404, 'Canción no encontrada');
+      return renderError(res, 404, 'Song not found', `/detail/${req.params.id}`);
     }
 
     const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
     if (!album) {
-      return renderError(res, 404, 'Álbum no encontrado');
+      return renderError(res, 404, 'Album not found', `/detail/${req.params.id}`);
     }
 
     const song = await songVault.findOne({
@@ -315,7 +312,7 @@ router.get('/detail/:id/songs/:songId/delete/confirm', async (req, res) => {
         album: album.name
     });
     if (!song) {
-      return renderError(res, 404, 'Canción no encontrada', `/detail/${req.params.id}`);
+      return renderError(res, 404, 'Song not found', `/detail/${req.params.id}`);
     }
 
     res.render('confirmdeletesong', {
