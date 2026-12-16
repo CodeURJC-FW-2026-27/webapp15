@@ -142,8 +142,8 @@ body {
 } 
 
 .title-img{
-  height: 400px;
-  width: 400px;
+  height: 390px;
+  width: 390px;
   background-image: url('../resources/assets/record.png');
   background-size: cover;
   transition: 0.3s ease;
@@ -151,13 +151,13 @@ body {
   background-position: 0;
 } 
 .title-img:hover{
-  height: 410px;
-  width: 410px;
+  height: 400px;
+  width: 400px;
   cursor: pointer;
 }
 .title-img:active{  
-  height: 410px;
-  width: 410px;
+  height: 400px;
+  width: 400px;
   background-image: url('../resources/assets/record_broken.png');
 } 
 
@@ -169,17 +169,17 @@ body {
     font-size: 5em;
   }
   .title-img{
-    height: 300px;
+    height: 290px;
   } 
   .title-img:hover{
-    height: 310px;
-    width: 310px;
+    height: 300px;
+    width: 300px;
     cursor: pointer;
   }
   .title-img:active{  
     background-image: url('../resources/assets/record_broken.png');
-    height: 310px;
-    width: 310px;
+    height: 300px;
+    width: 300px;
   } 
 }
 
@@ -191,17 +191,17 @@ body {
     font-size: 8em;
   }
   .title-img{
-    height: 700px;
+    height: 690px;
   } 
   .title-img:hover{
-    height: 710px;
-    width: 710px;
+    height: 700px;
+    width: 700px;
     cursor: pointer;
   }
   .title-img:active{  
     background-image: url('../resources/assets/record_broken.png');
-    height: 710px;
-    width: 710px;
+    height: 700px;
+    width: 700px;
   } 
 }
 
@@ -213,17 +213,17 @@ body {
     font-size: 8em;
   }
   .title-img{
-    height: 500px;
+    height: 490px;
   } 
   .title-img:hover{
-    height: 510px;
-    width: 7510px;
+    height: 500px;
+    width: 500px;
     cursor: pointer;
   }
   .title-img:active{  
     background-image: url('../resources/assets/record_broken.png');
-    height: 510px;
-    width: 510px;
+    height: 500px;
+    width: 500px;
   }  
 }
 
@@ -235,7 +235,7 @@ body {
     font-size: 4em;
   }
   .title-img{
-    height: 380px;
+    height: 350px;
     background-position: -15px;
   } 
   .title-img:hover{
