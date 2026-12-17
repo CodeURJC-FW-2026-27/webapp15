@@ -27,12 +27,12 @@
 
                 <img class="masthead-avatar" src="/{{#home}}../{{/home}}resources/assets/record_left.png" alt="Vinyl Record" />
 
-                <form class="searchForm" action="/home">
+                <form class="searchForm" action="/home/search">
                     <input type="search" name="search" class="form-control" placeholder='Search by title (e.g "Halo")' aria-label="Search">
                     <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
                 </form>
 
-                <form action="/home" default="blank">
+                <form action="/home/search" default="blank">
                         <div class="field genreFilter">
                             <select id="select" name="genre" class="form-control" style="font-size: 0.8rem;" selected="none">
                             <option value="none">Select genre</option>
@@ -63,7 +63,7 @@
                 <div class="collapse navbar-collapse" id="navbarResponsive">
                     <ul class="navbar-nav">
                         <li class="nav-item mx-0 mx-lg-1">
-                            <a class="nav-link py-3 px-0 px-lg-3 rounded {{#home}}currentPage{{/home}}" href="/home/1">
+                            <a class="nav-link py-3 px-0 px-lg-3 rounded {{#home}}currentPage{{/home}}" href="/home">
                                 Home
                             </a>
                         </li>
