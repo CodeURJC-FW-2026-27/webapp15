@@ -103,7 +103,7 @@ router.get('/home', async (req,res) => {
 router.get('/homeAjax', async (req,res) => {
 
   const currentAlbumGroup = Number(req.query.group);
-  shownAlbumsArray = await albumVault.find().sort({_id: 1}).skip(currentAlbumGroup * 6).limit(6).toArray();
+  shownAlbumsArray = await albumVault.find().skip(currentAlbumGroup * 6).limit(6).toArray();
 
   res.render('albumDisplay', {
     shownAlbumsArray
