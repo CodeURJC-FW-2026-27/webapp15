@@ -2,6 +2,7 @@ let currentAlbumGroup = 1;
 let maxGroups = Number(document.getElementById('maxGroups').textContent);
 console.log(`Maximum Album Groups: ${maxGroups + 1}`);
 let loading = false;
+const spinner = document.getElementById('spinnerContainer');
 
 
 
@@ -15,20 +16,31 @@ async function loadMoreAlbums() {
 
 
 
-window.addEventListener('scroll', async function() {
+  window.addEventListener('scroll', async function() {
 
-  const albumGrid = document.getElementById('albumGrid');
-  const bottom = albumGrid.getBoundingClientRect().bottom;
+    const albumGrid = document.getElementById('albumGrid');
+    const bottom = albumGrid.getBoundingClientRect().bottom;
 
-  if ( !loading && (bottom <= window.innerHeight + 100)) {
-    loading = true
-    console.log('Scroll detected');
+    if ( !loading && (bottom <= window.innerHeight)) {
 
-    if (currentAlbumGroup <= maxGroups) {
-      await loadMoreAlbums();
-      currentAlbumGroup++;
-      loading = false;
+      if (currentAlbumGroup < maxGroups) {
+        console.log('Scroll detected');
+        loading = true;
+        spinner.classList.remove('spinnerHidden');
+
+        try {
+            await loadMoreAlbums();
+            currentAlbumGroup++;
+        } 
+        catch(error) {
+          alert(`Error: ${error}`);
+          console.log(error);
+        }
+        finally {
+            loading = false;
+            spinner.classList.add('spinnerHidden');
+        }
+      }
     }
-  }
 
-});
+  });

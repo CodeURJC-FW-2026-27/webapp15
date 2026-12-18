@@ -160,7 +160,7 @@ function renderAlbumForm(res, { albumId = null, errors = {}, values = {} }) {
     isEdit,
     formTitle: isEdit ? 'Edit Album' : 'New Album',
     action: isEdit ? `/edit/${albumId}` : '/new_element',
-    cancelUrl: isEdit ? `/detail/${albumId}` : '/home/1',
+    cancelUrl: isEdit ? `/detail/${albumId}` : '/home',
     errors,
     values,
     genreOptions: utils.GENRES.map(g => ({ ...g, selected: g.value === values.genre }))
@@ -189,7 +189,7 @@ router.post('/new_element', upload.single('cover'), async (req, res) => {
 
   renderMessage(res, 200, 'Album created', `The album "${data.name}" has been created successfully.`, [
     { url: `/detail/${result.insertedId}`, text: 'View album' },
-    { url: '/home/1', text: 'Back to home' }
+    { url: '/home', text: 'Back to home' }
   ]);
 });
 
