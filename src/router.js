@@ -240,7 +240,7 @@ router.post('/edit/:id', upload.single('cover'), async (req, res) => {
 
   renderMessage(res, 200, 'Album updated', `The album "${data.name}" has been updated successfully.`, [
     { url: `/detail/${req.params.id}`, text: 'Back to album' },
-    { url: '/home/1', text: 'Back to home' }
+    { url: '/home', text: 'Back to home' }
   ]);
 });
 

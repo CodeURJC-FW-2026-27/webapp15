@@ -70,8 +70,8 @@
       "description": "This album presents a cohesive collection of songs that showcase the artist’s style and musical evolution. It blends engaging melodies with thoughtful lyrics, creating a well‑rounded listening experience."
     },
     {
-      "name": "17",
-      "lowerCaseName": "17",
+      "name": "Seventeen",
+      "lowerCaseName": "seventeen",
       "author": "XXXTentacion",
       "genre": "rap",
       "cover": "17.jpg",
@@ -90,13 +90,13 @@
       "description": "This album is a 23‑track project that showcases Bad Bunny’s most expansive and genre‑bending sound to date, described as a “summer playlist” full of upbeat, beach‑ready energy."
     },
     {
-      "name": "グレイテスト・アイドル (Greatest Idol)",
+      "name": "Greatest Idol (グレイテスト・アイドル)",
       "lowerCaseName": "greatest idol",
       "author": "Mitchie M",
       "genre": "vocaloid",
       "cover": "greatest_idol.jpg",
       "leadSingle": "https://youtu.be/KmvydnVTriE",
       "releaseDate": "06-11-2013",
-      "description": "グレイテスト・アイドル (Greatest Idol) is the debut studio album by producer Mitchie M. Using Vocaloid, a vocal-synth software owned by Yamaha, and specifically the voices/characters created by Crypton Future Media (Hatsune Miku, Kagamine Rin & Len, Megurine Luka, MEIKO, and KAITO) he gives voice to his songs. This album is centered on the main vocaloid star Hatsune Miku and blends J-Pop, electropop and dance-pop sounds to create an irresistible and uplifting record."
+      "description": "Greatest Idol, or the original japanese title グレイテスト・アイドル, is the debut studio album by producer Mitchie M. Using Vocaloid, a vocal-synth software owned by Yamaha, and specifically the voices/characters created by Crypton Future Media (Hatsune Miku, Kagamine Rin & Len, Megurine Luka, MEIKO, and KAITO) he gives voice to his songs. This album is centered on the main vocaloid star Hatsune Miku and blends J-Pop, electropop and dance-pop sounds to create an irresistible and uplifting record."
     }
   ]
