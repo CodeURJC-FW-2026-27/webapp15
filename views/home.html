@@ -11,14 +11,14 @@
                     <div class="divider-custom-lined"></div>
                 </div>
 
-        <button class="btn btn-primary homeButton">
+        <button class="btn btn-primary homeButton" id="albumContainer">
             <a class="text-white " href="../new_element">+ &nbsp; New Element</a>
         </button>
 
         <!-- AlbumGrid Section Begin -->
-        <div class="albumGrid bg-secondary">
+        <div id="albumGrid" class= "bg-secondary">
             <div class="container">
-                <div class="row">
+                <div id="albumVault" class="row">
 
                     {{^found}}
                         <p>No results</p>
@@ -37,38 +37,20 @@
                             </div>
                         </div>
                     {{/shownAlbumsArray}}
-                    
+
                 </div>
+
+                <div id="spinnerContainer" class="spinnerHidden">
+                    <img id="spinner" src="resources/assets/spinner.gif" alt="Loading...">
+                </div>
+
             </div>
         </div> 
 
+        <div id="maxGroups" style="display: none">{{maxGroups}}</div>
+
         <!-- AlbumGrid Section End -->
-        
 
-        <!-- Pagination Section Begin -->
-         {{^searchPage}}
-        <nav aria-label="..." class="homePagination">
-            <ul class="pagination">
-
-                <li class="page-item">
-                    <a class="page-link {{#first}} disabled {{/first}}" href="{{lastPage}}" >Previous</a>
-                </li>
-
-                {{#pagesArray}}
-                        <li class="page-item {{#current}} active {{/current}}">
-                            <a class="page-link" href="{{number}}">
-                                {{number}}
-                            </a>
-                        </li>
-                {{/pagesArray}}
-                
-                <li class="page-item">
-                    <a class="page-link {{#last}} disabled {{/last}}" href="{{nextPage}}">Next</a>
-                </li>
-
-            </ul>
-        </nav>
-        {{/searchPage}}
-        <!-- Pagination Section End -->
+        <script src="/js/homeApp.js"></script>  
 
 {{>footer}}

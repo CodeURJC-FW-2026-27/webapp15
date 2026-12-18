@@ -862,20 +862,20 @@ body {
 }
 
 
-.albumGrid {
+#albumGrid {
     margin-top: 10%;
     margin-left: 20%;
     width: 60vw;
     padding: 4% 4% 4% 2%;
 }
 
-.albumGrid .slot {
+#albumGrid .slot {
     position: relative;
     margin-bottom: 20px;
     text-decoration: none;
 }
 
-.albumGrid .authorGenre {
+#albumGrid .authorGenre {
   display: flex;
   margin-left: 3%;
   width: 85%;
@@ -907,13 +907,13 @@ body {
     margin-top: -5%;
 }
 
-.albumGrid .title {
+#albumGrid .title {
   margin-top: 73%;
   margin-left: 17%;
   margin-bottom: 0;
   font-size: 1.2rem;
 }
-.albumGrid .author {
+#albumGrid .author {
   margin-left: 17%;
   margin-top: -1%;
   font-size: 1rem;
@@ -960,6 +960,18 @@ body {
   background-color: #ff0095;
 }
 
+#spinnerContainer {
+  text-align: center;
+}
+#spinner {
+  height: 60px;
+}
+.spinnerHidden {
+  display: none;
+}
+.spinnerShown {
+  display: block;
+}
 
 
 .homeButton {
@@ -969,7 +981,7 @@ body {
 }
 
 @media (max-width: 991px) {
-    .albumGrid {
+    #albumGrid {
         padding-top: 8%;
         width: 80vw;
         margin-left: 10%;
@@ -990,7 +1002,7 @@ body {
 }
 
 @media (max-width: 575px) {
-    .albumGrid {
+    #albumGrid {
         width: 90vw;
         margin-left: 5%;
         padding-top: 15%;

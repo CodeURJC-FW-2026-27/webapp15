@@ -76,43 +76,43 @@ const upload = multer({ storage });
 
 
 
-router.get('/home/:page', async (req,res) => {
 
-  /* GET MAX PAGES -------------------------------------------------------- */
-    let maxPages = Math.trunc(albumsDocumentCount / 6); //To get the integer division
-    if ( (albumsDocumentCount % 6) !== 0) {
-      maxPages++
-    }
-  /*------------------------------------------------------------------------*/
+/* ALBUM GROUPS HANDLING  -------------------------------------------------------- */
+  let maxGroups = Math.trunc(albumsDocumentCount / 6); //To get the integer division
+  if ( (albumsDocumentCount % 6) !== 0) {
+    maxGroups++
+  }
+/*---------------------------------------------------------------------------------*/
 
+let shownAlbumsArray;
 
-  /* PAGINATION FORMATTING -------------------------------------------------------------------------*/
-    let currentPage = Number.parseInt(req.params.page,10);
-    let pagesArray = [];
-    for (let i = 1; i <= maxPages; i++) {
-      pagesArray.push({number: i, current: currentPage == i});
-    }
-    let shownAlbumsArray = await albumVault.find().skip((currentPage-1) * 6).limit(6).toArray();
- /*-------------------------------------------------------------------------------------------------*/
+router.get('/home', async (req,res) => {
 
+ shownAlbumsArray = await albumVault.find().sort({_id: 1}).limit(6).toArray();
 
   res.render('home', {
     home: true,
     found: true,
-    searchPage: false,
     shownAlbumsArray,
-    pagesArray,
-    lastPage: currentPage - 1,
-    nextPage: currentPage + 1,
-    first: currentPage == 1,
-    last: currentPage == maxPages
+    maxGroups
   });
 
 });
 
 
+router.get('/homeAjax', async (req,res) => {
 
-router.get('/home', async (req,res) => {
+  const currentAlbumGroup = Number(req.query.group);
+  shownAlbumsArray = await albumVault.find().skip(currentAlbumGroup * 6).limit(6).toArray();
+
+  res.render('albumDisplay', {
+    shownAlbumsArray
+  });
+});
+
+
+
+router.get('/home/search', async (req,res) => {
 
   let reqGenre = req.query.genre;
   let albumsArray = await albumVault.find({genre: reqGenre}).toArray(); 
@@ -160,7 +160,7 @@ function renderAlbumForm(res, { albumId = null, errors = {}, values = {} }) {
     isEdit,
     formTitle: isEdit ? 'Edit Album' : 'New Album',
     action: isEdit ? `/edit/${albumId}` : '/new_element',
-    cancelUrl: isEdit ? `/detail/${albumId}` : '/home/1',
+    cancelUrl: isEdit ? `/detail/${albumId}` : '/home',
     errors,
     values,
     genreOptions: utils.GENRES.map(g => ({ ...g, selected: g.value === values.genre }))
@@ -189,7 +189,7 @@ router.post('/new_element', upload.single('cover'), async (req, res) => {
 
   renderMessage(res, 200, 'Album created', `The album "${data.name}" has been created successfully.`, [
     { url: `/detail/${result.insertedId}`, text: 'View album' },
-    { url: '/home/1', text: 'Back to home' }
+    { url: '/home', text: 'Back to home' }
   ]);
 });
 
@@ -240,7 +240,7 @@ router.post('/edit/:id', upload.single('cover'), async (req, res) => {
 
   renderMessage(res, 200, 'Album updated', `The album "${data.name}" has been updated successfully.`, [
     { url: `/detail/${req.params.id}`, text: 'Back to album' },
-    { url: '/home/1', text: 'Back to home' }
+    { url: '/home', text: 'Back to home' }
   ]);
 });
 
