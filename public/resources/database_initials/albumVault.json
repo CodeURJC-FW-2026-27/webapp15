@@ -45,7 +45,7 @@
       "author": "Sabrina Carpenter",
       "genre": "pop",
       "cover": "mans_best_friend_bonus.jpg",
-      "leadSingle": "https://youtu.be/aSugSGCC12I",
+      "leadSingle": "https://www.youtube.com/embed/aSugSGCC12I",
       "releaseDate": "29-08-2025",
       "description": "Mans Best Friend is the fifth studio album by American singer Sabrina Carpenter. It was released through Island Records, and features a mix of pop and R&B influences, showcasing Carpenter's growth as an artist."
     },
@@ -55,7 +55,7 @@
       "author": "The Gluttonys",
       "genre": "rock",
       "cover": "el_mañana_no_es_nada.jpg",
-      "leadSingle": "https://youtu.be/AqAmJztxJfM",
+      "leadSingle": "https://www.youtube.com/embed/AqAmJztxJfM",
       "releaseDate": "01-06-2021",
       "description": "El Mañana No Es Nada... is the debut studio album by Spanish rock band The Gluttonys. It was released through Universal Music Spain, recorded in early 2021, and produced by Carlos Hernández. The album explores themes of existentialism and personal growth, blending alternative rock with electronic elements."
     },
@@ -96,6 +96,16 @@
       "genre": "vocaloid",
       "cover": "greatest_idol.jpg",
       "leadSingle": "https://www.youtube.com/embed/KmvydnVTriE",
+      "releaseDate": "06-11-2013",
+      "description": "グレイテスト・アイドル (Greatest Idol) is the debut studio album by producer Mitchie M. Using Vocaloid, a vocal-synth software owned by Yamaha, and specifically the voices/characters created by Crypton Future Media (Hatsune Miku, Kagamine Rin & Len, Megurine Luka, MEIKO, and KAITO) he gives voice to his songs. This album is centered on the main vocaloid star Hatsune Miku and blends J-Pop, electropop and dance-pop sounds to create an irresistible and uplifting record."
+    },
+    {
+      "name": "You Seem Pretty Sad For A Girl So In Love",
+      "lowerCaseName": "you seem pretty sad for a girl so in love",
+      "author": "Olivia Rodrigo",
+      "genre": "pop",
+      "cover": "YSPSFAGSIL.jpg",
+      "leadSingle": "https://www.youtube.com/embed/78wrful9cVU",
       "releaseDate": "06-11-2013",
       "description": "グレイテスト・アイドル (Greatest Idol) is the debut studio album by producer Mitchie M. Using Vocaloid, a vocal-synth software owned by Yamaha, and specifically the voices/characters created by Crypton Future Media (Hatsune Miku, Kagamine Rin & Len, Megurine Luka, MEIKO, and KAITO) he gives voice to his songs. This album is centered on the main vocaloid star Hatsune Miku and blends J-Pop, electropop and dance-pop sounds to create an irresistible and uplifting record."
     }
