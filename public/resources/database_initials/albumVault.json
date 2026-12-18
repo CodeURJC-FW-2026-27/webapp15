@@ -108,5 +108,15 @@
       "leadSingle": "https://www.youtube.com/embed/78wrful9cVU",
       "releaseDate": "12-06-2026",
       "description": "You Seem Pretty Sad For A Girl So In Love is the fourth studio album by American singer-songwriter Olivia Rodrigo. It was released through Geffen Records, and features a mix of pop and alternative influences, showcasing Rodrigo's growth as an artist. The album explores themes of love, heartbreak, and self-discovery, with introspective lyrics and catchy melodies."
+    },
+    {
+      "name": "Wishbone Deluxe",
+      "lowerCaseName": "wishbone deluxe",
+      "author": "Conan Gray",
+      "genre": "pop",
+      "cover": "wishbone_deluxe.jpg",
+      "leadSingle": "https://www.youtube.com/embed/qgFNCy6u4UQ",
+      "releaseDate": "12-06-2026",
+      "description": "Wishbone Deluxe is the deluxe version of Conan Gray's fourth studio album, Wishbone. It was released through Republic Records, and features additional tracks that expand on the themes of heartbreak and self-discovery explored in the original album. The deluxe edition showcases Gray's growth as an artist and his ability to craft introspective lyrics and catchy melodies."
     }
   ]

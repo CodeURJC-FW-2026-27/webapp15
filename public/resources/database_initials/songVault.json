@@ -862,5 +862,107 @@
   "runtime":"5:40",
   "bpm":"168",
   "album":"You Seem Pretty Sad For A Girl So In Love"
+},
+{
+  "title":"Actor",
+  "runtime":"3:44",
+  "bpm":"141",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"This Song",
+  "runtime":"3:33",
+  "bpm":"155",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"Vodka Cranberry",
+  "runtime":"4:05",
+  "bpm":"186",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"Romeo",
+  "runtime":"3:32",
+  "bpm":"167",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"My World",
+  "runtime":"3:44",
+  "bpm":"130",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"Class Clown",
+  "runtime":"3:17",
+  "bpm":"71",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"Nauseous",
+  "runtime":"3:43",
+  "bpm":"145",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"Caramel",
+  "runtime":"3:54",
+  "bpm":"101",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"Connell",
+  "runtime":"3:32",
+  "bpm":"145",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"Sunset Tower",
+  "runtime":"3:18",
+  "bpm":"124",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"Eleven Eleven",
+  "runtime":"3:29",
+  "bpm":"157",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"Care",
+  "runtime":"3:28",
+  "bpm":"112",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"Do I Dare",
+  "runtime":"3:43",
+  "bpm":"172",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"House That Always Rains",
+  "runtime":"3:35",
+  "bpm":"100",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"Door",
+  "runtime":"3:54",
+  "bpm":"127",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"Moths",
+  "runtime":"3:04",
+  "bpm":"170",
+  "album":"Wishbone Deluxe"
+},
+{
+  "title":"The Best",
+  "runtime":"3:48",
+  "bpm":"77",
+  "album":"Wishbone Deluxe"
 }
 ]
