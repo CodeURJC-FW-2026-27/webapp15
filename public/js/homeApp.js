@@ -1,6 +1,6 @@
 let currentAlbumGroup = 1;
 let maxGroups = Number(document.getElementById('maxGroups').textContent);
-console.log(`Maximum Album Groups: ${maxGroups + 1}`);
+console.log(`Maximum Album Groups: ${maxGroups}`);
 let loading = false;
 const spinner = document.getElementById('spinnerContainer');
 

@@ -27,7 +27,8 @@ export async function validateAlbum(albumVault, body, file, { excludeId = null, 
   } else if (name[0] !== name[0].toUpperCase() || name[0] === name[0].toLowerCase()) {
     errors.name = 'The name must start with a capital letter';
   } else {
-    const filter = { name };
+    let lowerCaseName = name.toLowerCase();
+    const filter = { lowerCaseName };
     if (excludeId) filter._id = { $ne: new ObjectId(excludeId) };
     if (await albumVault.findOne(filter)) {
       errors.name = 'An album with that name already exists';
