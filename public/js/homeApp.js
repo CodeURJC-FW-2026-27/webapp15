@@ -1,5 +1,5 @@
 let currentAlbumGroup = 1;
-let maxGroups = Number(document.getElementById('maxGroups').textContent);
+const maxGroups = Number(document.getElementById('maxGroups').textContent);
 console.log(`Maximum Album Groups: ${maxGroups}`);
 let loading = false;
 const spinner = document.getElementById('spinnerContainer');
@@ -7,7 +7,17 @@ const spinner = document.getElementById('spinnerContainer');
 
 
 async function loadMoreAlbums() {
-  const response = await fetch(`/homeAjax?group=${currentAlbumGroup}`)
+  
+  const genreSearch = document.getElementById('genreSearch');
+  let response;
+
+  if (genreSearch) {
+    response = await fetch(`/genreAjax`);
+  }
+  else {
+    response = await fetch(`/homeAjax?group=${currentAlbumGroup}`);
+  }
+  
   const newAlbums = await response.text();
 
   const vault = document.getElementById('albumVault');
@@ -16,31 +26,31 @@ async function loadMoreAlbums() {
 
 
 
-  window.addEventListener('scroll', async function() {
+window.addEventListener('scroll', async function() {
 
-    const albumGrid = document.getElementById('albumGrid');
-    const bottom = albumGrid.getBoundingClientRect().bottom;
+  const albumGrid = document.getElementById('albumGrid');
+  const bottom = albumGrid.getBoundingClientRect().bottom;
 
-    if ( !loading && (bottom <= window.innerHeight)) {
+  if ( !loading && (bottom <= window.innerHeight)) {
 
-      if (currentAlbumGroup < maxGroups) {
-        console.log('Scroll detected');
-        loading = true;
-        spinner.classList.remove('spinnerHidden');
+    if (currentAlbumGroup < maxGroups) {
+      console.log('Scroll detected');
+      loading = true;
+      spinner.classList.remove('spinnerHidden');
 
-        try {
-            await loadMoreAlbums();
-            currentAlbumGroup++;
-        } 
-        catch(error) {
-          alert(`Error: ${error}`);
-          console.log(error);
-        }
-        finally {
-            loading = false;
-            spinner.classList.add('spinnerHidden');
-        }
+      try {
+          await loadMoreAlbums();
+          currentAlbumGroup++;
+      } 
+      catch(error) {
+        alert(`Error: ${error}`);
+        console.log(error);
+      }
+      finally {
+          loading = false;
+          spinner.classList.add('spinnerHidden');
       }
     }
+  }
 
-  });
+});

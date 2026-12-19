@@ -38,7 +38,7 @@ const upload = multer({ storage });
 
     console.log("Initial albums inserted to database");
   }
-  albumsDocumentCount = await albumVault.countDocuments();
+  albumsDocumentCount = await albumVault.countDocuments(); //TO UPDATE VALUE FOR LATER USE
 
   if (songsDocumentCount === 0) {
     let jsonData = fs.readFileSync('./public/resources/database_initials/songVault.json','utf-8');
@@ -47,7 +47,7 @@ const upload = multer({ storage });
     await songVault.insertMany(data);
     console.log("Initial songs inserted to database");
   }
-  songsDocumentCount = await songVault.countDocuments();
+  songsDocumentCount = await songVault.countDocuments(); //TO UPDATE VALUE FOR LATER USE  
 /*-----------------------------------------------------------------------------------------------*/
 
 
@@ -76,25 +76,71 @@ const upload = multer({ storage });
 
 
 
-
-/* ALBUM GROUPS HANDLING  -------------------------------------------------------- */
-  let maxGroups = Math.trunc(albumsDocumentCount / 6); //To get the integer division
-  if ( (albumsDocumentCount % 6) !== 0) {
-    maxGroups++
-  }
-/*---------------------------------------------------------------------------------*/
-
 let shownAlbumsArray;
+let albumGenreMatches = [];
 
 router.get('/home', async (req,res) => {
 
- shownAlbumsArray = await albumVault.find().sort({_id: 1}).limit(6).toArray();
+  let reqName = req.query.search;
+  const reqGenre = req.query.genre;
+  let shownAlbumsArray = [];
+  let maxGroups = 0;
+  let found;
+  let genreSearch = false;
+
+  //IF NAME SEARCH QUERY
+    if (reqName) { 
+      reqName = reqName.toLowerCase();
+      let foundAlbum = await albumVault.findOne({lowerCaseName: reqName});
+      
+      if (foundAlbum) {
+        shownAlbumsArray.push(foundAlbum);
+        found = true;
+        console.log(`Found match with name = ${reqName}`);
+      }
+      else 
+        found = false;
+        console.log(`No match found with name = ${reqName}`);
+    }
+
+  //IF GENRE FILTER QUERY
+    else if (reqGenre) {
+      albumGenreMatches = await albumVault.find({genre: reqGenre}).toArray();
+
+      if (albumGenreMatches.length > 0) {
+        genreSearch = true;
+
+        maxGroups = Math.trunc(albumGenreMatches.length / 6);
+        if ( (albumGenreMatches.length % 6) !== 0) 
+          maxGroups++
+
+        found = true;
+        console.log(`Found ${albumGenreMatches.length} album(s) matching genre = ${reqGenre}`);
+
+        shownAlbumsArray = albumGenreMatches.splice(0,6);
+      }
+      else {
+        found = false;
+        console.log(`No album(s) found matching genre = ${reqGenre}`);
+      }
+    }
+
+  //IF NORMAL HOME PAGE
+    else {
+      maxGroups = Math.trunc(albumsDocumentCount / 6);
+      if ( (albumsDocumentCount % 6) !== 0) {
+        maxGroups++
+      }
+      shownAlbumsArray = await albumVault.find().sort({_id: 1}).limit(6).toArray();
+      found = true;
+    }
 
   res.render('home', {
     home: true,
-    found: true,
+    found,
     shownAlbumsArray,
-    maxGroups
+    maxGroups,
+    genreSearch
   });
 
 });
@@ -110,37 +156,17 @@ router.get('/homeAjax', async (req,res) => {
   });
 });
 
+router.get('/genreAjax', async (req,res) => {
 
-
-router.get('/home/search', async (req,res) => {
-
-  let reqGenre = req.query.genre;
-  let albumsArray = await albumVault.find({genre: reqGenre}).toArray(); 
-
-  let shownAlbumsArray = [];
-
-  if (albumsArray.length > 0) {
-    for (let album of albumsArray) 
-      shownAlbumsArray.push(album)
-    console.log(`Found ${shownAlbumsArray.length} album(s) matching genre = ${reqGenre}`);
+  if (albumGenreMatches.length > 6) {
+    shownAlbumsArray = albumGenreMatches.splice(0,6);
   }
-  else if (req.query.search) {
-    let reqName = req.query.search.toLowerCase();
-    let album = await albumVault.findOne({lowerCaseName: reqName});
-    
-    if (album) {
-      shownAlbumsArray.push(album);
-      console.log(`Found match with name = ${reqName}`);
-    }
-    else 
-      console.log(`No match found with name = ${reqName}`);
+  else {
+    shownAlbumsArray = albumGenreMatches;
   }
 
-  res.render('home', {
-    home: true,
-    shownAlbumsArray,
-    found: shownAlbumsArray,
-    searchPage: true
+  res.render('albumDisplay', {
+    shownAlbumsArray
   });
 });
 
