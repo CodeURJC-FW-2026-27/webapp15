@@ -8,6 +8,8 @@ import * as utils from './albumHandler.js';
 
 const router = express.Router();
 
+router.use(express.json()); 
+
 const storage = multer.diskStorage({
   destination: 'uploads/',
   filename: (req, file, cb) => {
@@ -308,7 +310,56 @@ const upload = multer({ storage });
   
 
   //Add Song
-  router.post('/detail/:id/songs', async (req, res) => {
+  router.post('/processNewSong/:id', async (req, res) => {
+      console.log('POST received', req.params.id, req.body);
+  
+      let { title, bpm, runtime } = req.body;
+  
+      const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
+  
+      let response ={
+        title: title.trim(),
+        bpm: parseInt(bpm),
+        runtime: runtime.trim(),
+        album: album.name
+      }
+  
+      await songVault.insertOne(response);
+  
+      res.json(response);
+  
+  });
+  
+  
+      //errors
+        /*if (!ObjectId.isValid(req.params.id)) {
+          return renderError(res, 404, 'Album not found','/home/1');
+        }
+  
+      const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
+  
+      if (!album) {
+        return renderError(res, 404, 'Album not found','/home/1');
+      }
+  
+      //const { title, bpm } = req.body;
+  
+      const { error, data } = validateSong(req.body);
+         if (error) {
+          return renderError(res, 400, error, `/detail/${req.params.id}`);
+        }*/
+  
+        //old add song res
+      /*await songVault.insertOne({
+          title: title.trim(),
+          bpm: parseInt(bpm),
+          album: album.name
+      });
+  
+      res.redirect(`/detail/${req.params.id}`);*/
+  
+      //old add song
+  /*router.post('/detail/:id/songs', async (req, res) => {
       console.log('POST recibido', req.params.id, req.body);
 
         if (!ObjectId.isValid(req.params.id)) {
@@ -336,7 +387,7 @@ const upload = multer({ storage });
       });
 
       res.redirect(`/detail/${req.params.id}`);
-  });
+  });*/
 
 
   //Delete Song

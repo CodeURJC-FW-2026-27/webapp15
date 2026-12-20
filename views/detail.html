@@ -45,7 +45,7 @@
 
                     <!-- lista album-->
                     <div class="col-md-12 col-lg-12 mb-12">
-                        <ul>
+                        <ul id="songVault" data-album-id="{{album._id}}">
                             {{#songs}}
                                 <div id="{{title}}" class="slot">
 
@@ -99,7 +99,7 @@
                         </button>
                     </div>
 
-                    <!-- album butto -->
+                    <!-- edit album button -->
                     <div class="col-12 d-flex justify-content-center gap-3 my-4">
                     <a href="/edit/{{album._id}}" class="btn btn-primary">Edit</a>
         
@@ -114,8 +114,10 @@
                         <div class="divider-custom-lined"></div>
                     </div>
 
+
+                    <!-- add song form -->
                     <div class="col-md-12 col-lg-12" style="padding-left:5%">
-                        <form method="POST" action="/detail/{{album._id}}/songs">
+                        <form onsubmit="processNewSong(event)" method="POST">
                             <label for="Sname" class="songformd">Song name:</label><br>
                             <input type="text" id="Sname" name="title" placeholder="Title" maxlength="60" required><br>
 
@@ -130,11 +132,6 @@
                                 <button type="submit" class="btn btn-primary">
                                     <a>Submit</a>
                                 </button>         
-                            <!-- button to delete -->                       
-                                <button type="submit" class="btn btn-primary" style="margin-left:1%">
-                                    <a href="/new_element">New element page</a>
-                                </button>
-
                             
                             </div>
                         </form>
