@@ -1,16 +1,19 @@
-async function loadEditForm (songId, songTitle) {  
-  let albumId = document.getElementById("albumId").innerText;
+const spinner = document.getElementById("spinnerContainer");
 
+async function loadEditForm (songId, songTitle) {  
+  const albumId = document.getElementById("albumId").innerText;
+  const songSlot = document.getElementById(songTitle);
+  let song = songSlot.querySelector('.song');
+  let formSpot = songSlot.querySelector('.editForm'); 
+
+  song.classList.add('hidden');
+  spinner.classList.remove('hidden');
   const response = await fetch(`/detail/${albumId}/songs/${songId}/edit`);
   const editForm = await response.text();
 
-  const songSlot = document.getElementById(songTitle);
-  let song = songSlot.querySelector('.song');
-  song.classList.add('hidden');
-
-  let formSpot = songSlot.querySelector('.editForm');
   formSpot.classList.remove('hidden');
   formSpot.innerHTML = editForm;
+  spinner.classList.add('hidden');
 }
 
 function hideEditForm (songTitle) {
