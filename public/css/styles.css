@@ -966,11 +966,8 @@ body {
 #spinner {
   height: 60px;
 }
-.spinnerHidden {
+.hidden {
   display: none;
-}
-.spinnerShown {
-  display: block;
 }
 
 
@@ -1195,7 +1192,7 @@ div>p{
 } 
 .songformd{
   color: white; 
-  font-size:120%;
+  font-size:100%;
 }
 
 .detailformt{

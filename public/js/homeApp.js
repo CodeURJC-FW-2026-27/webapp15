@@ -7,19 +7,15 @@ const spinner = document.getElementById('spinnerContainer');
 
 
 async function loadMoreAlbums() {
-  
   const genreSearch = document.getElementById('genreSearch');
   let response;
 
-  if (genreSearch) {
+  if (genreSearch) 
     response = await fetch(`/genreAjax`);
-  }
-  else {
+  else 
     response = await fetch(`/homeAjax?group=${currentAlbumGroup}`);
-  }
   
   const newAlbums = await response.text();
-
   const vault = document.getElementById('albumVault');
   vault.insertAdjacentHTML('beforeend', newAlbums);
 }
@@ -36,7 +32,7 @@ window.addEventListener('scroll', async function() {
     if (currentAlbumGroup < maxGroups) {
       console.log('Scroll detected');
       loading = true;
-      spinner.classList.remove('spinnerHidden');
+      spinner.classList.remove('hidden');
 
       try {
           await loadMoreAlbums();
@@ -48,9 +44,9 @@ window.addEventListener('scroll', async function() {
       }
       finally {
           loading = false;
-          spinner.classList.add('spinnerHidden');
+          spinner.classList.add('hidden');
       }
     }
+    
   }
-
 });

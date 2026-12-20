@@ -1,3 +1,4 @@
+// IMPORTS & PRESETS --------------------------------------------------------------------------------------------------
 import express from 'express';
 import { MongoClient, ObjectId } from 'mongodb';
 import multer from 'multer';
@@ -14,10 +15,11 @@ const storage = multer.diskStorage({
   }
 });
 const upload = multer({ storage });
+//-----------------------------------------------------------------------------------------------------------------------
 
 
 
-/* CREATION OF DATABASE ON MONGO DB IF NOT FOUND --------------------------------------------------*/
+// CREATION OF DATABASE ON MONGO DB IF NOT FOUND -------------------------------------------------------
   const client = new MongoClient('mongodb://127.0.0.1:27017');
 
   await client.connect();
@@ -48,11 +50,11 @@ const upload = multer({ storage });
     console.log("Initial songs inserted to database");
   }
   songsDocumentCount = await songVault.countDocuments(); //TO UPDATE VALUE FOR LATER USE  
-/*-----------------------------------------------------------------------------------------------*/
+//-----------------------------------------------------------------------------------------------------
 
 
 
-/* CREATED SONGS VALIDATION -----------------------------------------------------------------*/
+// CREATED SONGS VALIDATION ----------------------------------------------------------------------
   function validateSong(body) {
     const title = body.title?.trim();
     const runtime = body.runtime?.trim();
@@ -72,368 +74,395 @@ const upload = multer({ storage });
   function renderError(res, status, message, backUrl = '/home/1') {
     return res.status(status).render('error', { status, message, backUrl });
   }
-/*-----------------------------------------------------------------------------------------*/
+//-----------------------------------------------------------------------------------------------
 
 
 
-let shownAlbumsArray;
-let albumGenreMatches = [];
+// HOME PAGE -------------------------------------------------------------------------------
+  let shownAlbumsArray;
+  let albumGenreMatches = [];
 
-router.get('/home', async (req,res) => {
+  router.get('/home', async (req,res) => {
 
-  let reqName = req.query.search;
-  const reqGenre = req.query.genre;
-  let shownAlbumsArray = [];
-  let maxGroups = 0;
-  let found;
-  let genreSearch = false;
+    let reqName = req.query.search;
+    const reqGenre = req.query.genre;
+    let shownAlbumsArray = [];
+    let maxGroups = 0;
+    let found;
+    let genreSearch = false;
 
-  //IF NAME SEARCH QUERY
-    if (reqName) { 
-      reqName = reqName.toLowerCase();
-      let foundAlbum = await albumVault.findOne({lowerCaseName: reqName});
-      
-      if (foundAlbum) {
-        shownAlbumsArray.push(foundAlbum);
-        found = true;
-        console.log(`Found match with name = ${reqName}`);
+    //IF NAME SEARCH QUERY
+      if (reqName) { 
+        reqName = reqName.toLowerCase();
+        let foundAlbum = await albumVault.findOne({lowerCaseName: reqName});
+        
+        if (foundAlbum) {
+          shownAlbumsArray.push(foundAlbum);
+          found = true;
+          console.log(`Found match with name = ${reqName}`);
+        }
+        else {
+          found = false;
+          console.log(`No match found with name = ${reqName}`);
+        }
       }
-      else 
-        found = false;
-        console.log(`No match found with name = ${reqName}`);
-    }
 
-  //IF GENRE FILTER QUERY
-    else if (reqGenre) {
-      albumGenreMatches = await albumVault.find({genre: reqGenre}).toArray();
+    //IF GENRE FILTER QUERY
+      else if (reqGenre) {
+        albumGenreMatches = await albumVault.find({genre: reqGenre}).toArray();
 
-      if (albumGenreMatches.length > 0) {
-        genreSearch = true;
+        if (albumGenreMatches.length > 0) {
+          genreSearch = true;
 
-        maxGroups = Math.trunc(albumGenreMatches.length / 6);
-        if ( (albumGenreMatches.length % 6) !== 0) 
-          maxGroups++
+          maxGroups = Math.trunc(albumGenreMatches.length / 6);
+          if ( (albumGenreMatches.length % 6) !== 0) 
+            maxGroups++
 
-        found = true;
-        console.log(`Found ${albumGenreMatches.length} album(s) matching genre = ${reqGenre}`);
+          found = true;
+          console.log(`Found ${albumGenreMatches.length} album(s) matching genre = ${reqGenre}`);
 
-        shownAlbumsArray = albumGenreMatches.splice(0,6);
+          shownAlbumsArray = albumGenreMatches.splice(0,6);
+        }
+        else {
+          found = false;
+          console.log(`No album(s) found matching genre = ${reqGenre}`);
+        }
       }
+
+    //IF NORMAL HOME PAGE
       else {
-        found = false;
-        console.log(`No album(s) found matching genre = ${reqGenre}`);
+        maxGroups = Math.trunc(albumsDocumentCount / 6);
+        if ( (albumsDocumentCount % 6) !== 0) {
+          maxGroups++
+        }
+        shownAlbumsArray = await albumVault.find().sort({_id: 1}).limit(6).toArray();
+        found = true;
       }
-    }
 
-  //IF NORMAL HOME PAGE
+    res.render('home', {
+      home: true,
+      found,
+      shownAlbumsArray,
+      maxGroups,
+      genreSearch
+    });
+
+  });
+
+
+  router.get('/homeAjax', async (req,res) => {
+
+    const currentAlbumGroup = Number(req.query.group);
+    shownAlbumsArray = await albumVault.find().skip(currentAlbumGroup * 6).limit(6).toArray();
+
+    res.render('albumDisplay', {
+      shownAlbumsArray
+    });
+  });
+
+
+  router.get('/genreAjax', async (req,res) => {
+
+    if (albumGenreMatches.length > 6) {
+      shownAlbumsArray = albumGenreMatches.splice(0,6);
+    }
     else {
-      maxGroups = Math.trunc(albumsDocumentCount / 6);
-      if ( (albumsDocumentCount % 6) !== 0) {
-        maxGroups++
-      }
-      shownAlbumsArray = await albumVault.find().sort({_id: 1}).limit(6).toArray();
-      found = true;
+      shownAlbumsArray = albumGenreMatches;
     }
 
-  res.render('home', {
-    home: true,
-    found,
-    shownAlbumsArray,
-    maxGroups,
-    genreSearch
+    res.render('albumDisplay', {
+      shownAlbumsArray
+    });
+  });
+// --------------------------------------------------------------------------------------------
+
+
+// HELPER FUNCTIONS FOR NEW ALBUM PAGE ------------------------------------------------------------------------------
+  function renderMessage(res, status, title, message, links) {
+    res.status(status).render('message', { title, message, links });
+  }
+  function renderNotFound(res) {
+    return renderError(res, 404, 'Album not found', '/home/1');
+  }
+
+  function renderAlbumForm(res, { albumId = null, errors = {}, values = {} }) {
+    const isEdit = albumId !== null;
+    res.render('new_element', {
+      isEdit,
+      formTitle: isEdit ? 'Edit Album' : 'New Album',
+      action: isEdit ? `/edit/${albumId}` : '/new_element',
+      cancelUrl: isEdit ? `/detail/${albumId}` : '/home',
+      errors,
+      values,
+      genreOptions: utils.GENRES.map(g => ({ ...g, selected: g.value === values.genre }))
+    });
+  }
+//---------------------------------------------------------------------------------------------------
+
+
+
+// NEW ALBUM PAGE -----------------------------------------------------------------------------------
+  router.get('/new_element', (req, res) => {
+    renderAlbumForm(res, {});
   });
 
-});
+  router.post('/new_element', upload.single('cover'), async (req, res) => {
+    const { errors, data } = await utils.validateAlbum(albumVault, req.body, req.file);
 
+    if (Object.keys(errors).length > 0) {
+      if (req.file) fs.unlink(req.file.path, () => {});
+    return renderError(res, 400, Object.values(errors).join('. '), '/new_element');
+    }
 
-router.get('/homeAjax', async (req,res) => {
+    const result = await albumVault.insertOne({
+      ...data,
+      cover: req.file.filename,
+      releaseDate: utils.swapDateFormat(data.releaseDate),
+      lowerCaseName: data.name.toLowerCase()
+    });
 
-  const currentAlbumGroup = Number(req.query.group);
-  shownAlbumsArray = await albumVault.find().skip(currentAlbumGroup * 6).limit(6).toArray();
-
-  res.render('albumDisplay', {
-    shownAlbumsArray
+    renderMessage(res, 200, 'Album created', `The album "${data.name}" has been created successfully.`, [
+      { url: `/detail/${result.insertedId}`, text: 'View album' },
+      { url: '/home', text: 'Back to home' }
+    ]);
   });
-});
-
-router.get('/genreAjax', async (req,res) => {
-
-  if (albumGenreMatches.length > 6) {
-    shownAlbumsArray = albumGenreMatches.splice(0,6);
-  }
-  else {
-    shownAlbumsArray = albumGenreMatches;
-  }
-
-  res.render('albumDisplay', {
-    shownAlbumsArray
-  });
-});
+//-------------------------------------------------------------------------------------------------------
 
 
 
-// Helper functions 
-function renderMessage(res, status, title, message, links) {
-  res.status(status).render('message', { title, message, links });
-}
-function renderNotFound(res) {
-  return renderError(res, 404, 'Album not found', '/home/1');
-}
+// EDIT ALBUM PAGE -----------------------------------------------------------------------------------
+  router.get('/edit/:id', async (req, res) => {
+    if (!ObjectId.isValid(req.params.id)) return renderNotFound(res);
 
-function renderAlbumForm(res, { albumId = null, errors = {}, values = {} }) {
-  const isEdit = albumId !== null;
-  res.render('new_element', {
-    isEdit,
-    formTitle: isEdit ? 'Edit Album' : 'New Album',
-    action: isEdit ? `/edit/${albumId}` : '/new_element',
-    cancelUrl: isEdit ? `/detail/${albumId}` : '/home',
-    errors,
-    values,
-    genreOptions: utils.GENRES.map(g => ({ ...g, selected: g.value === values.genre }))
-  });
-}
+    const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
+    if (!album) return renderNotFound(res);
 
-// ---------- Create ----------
-router.get('/new_element', (req, res) => {
-  renderAlbumForm(res, {});
-});
-
-router.post('/new_element', upload.single('cover'), async (req, res) => {
-  const { errors, data } = await utils.validateAlbum(albumVault, req.body, req.file);
-
-  if (Object.keys(errors).length > 0) {
-    if (req.file) fs.unlink(req.file.path, () => {});
-   return renderError(res, 400, Object.values(errors).join('. '), '/new_element');
-  }
-
-  const result = await albumVault.insertOne({
-    ...data,
-    cover: req.file.filename,
-    releaseDate: utils.swapDateFormat(data.releaseDate),
-    lowerCaseName: data.name.toLowerCase()
+    renderAlbumForm(res, {
+      albumId: req.params.id,
+      values: { ...album, releaseDate: utils.swapDateFormat(album.releaseDate) }
+    });
   });
 
-  renderMessage(res, 200, 'Album created', `The album "${data.name}" has been created successfully.`, [
-    { url: `/detail/${result.insertedId}`, text: 'View album' },
-    { url: '/home', text: 'Back to home' }
-  ]);
-});
 
-// ---------- Edit ----------
-router.get('/edit/:id', async (req, res) => {
-  if (!ObjectId.isValid(req.params.id)) return renderNotFound(res);
+  router.post('/edit/:id', upload.single('cover'), async (req, res) => {
+    const discardFile = () => { if (req.file) fs.unlink(req.file.path, () => {}); };
 
-  const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
-  if (!album) return renderNotFound(res);
+    if (!ObjectId.isValid(req.params.id)) { discardFile(); return renderNotFound(res); }
 
-  renderAlbumForm(res, {
-    albumId: req.params.id,
-    values: { ...album, releaseDate: utils.swapDateFormat(album.releaseDate) }
+    const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
+    if (!album) { discardFile(); return renderNotFound(res); }
+
+    const { errors, data } = await utils.validateAlbum(albumVault, req.body, req.file, {
+      excludeId: req.params.id,
+      coverRequired: false
+    });
+
+    if (Object.keys(errors).length > 0) {
+      discardFile();
+    return renderError(res, 400, Object.values(errors).join('. '), `/edit/${req.params.id}`);
+    }
+
+    const changes = { ...data, releaseDate: utils.swapDateFormat(data.releaseDate) };
+    if (req.file) changes.cover = req.file.filename;
+
+    await albumVault.updateOne({ _id: album._id }, { $set: changes });
+
+    if (req.file && album.cover) {
+      fs.unlink(path.join('uploads', album.cover), () => {});
+    }
+
+    if (data.name !== album.name) {
+      await songVault.updateMany({ album: album.name }, { $set: { album: data.name } });
+      await albumVault.updateOne({ name: 'albumList', list: album.name }, { $set: { 'list.$': data.name } });
+    }
+
+    renderMessage(res, 200, 'Album updated', `The album "${data.name}" has been updated successfully.`, [
+      { url: `/detail/${req.params.id}`, text: 'Back to album' },
+      { url: '/home', text: 'Back to home' }
+    ]);
   });
-});
+//------------------------------------------------------------------------------------------------------------------
 
-router.post('/edit/:id', upload.single('cover'), async (req, res) => {
-  const discardFile = () => { if (req.file) fs.unlink(req.file.path, () => {}); };
 
-  if (!ObjectId.isValid(req.params.id)) { discardFile(); return renderNotFound(res); }
 
-  const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
-  if (!album) { discardFile(); return renderNotFound(res); }
+// DETAIL PAGE ------------------------------------------------------------------------------------------------------
+  router.get('/detail/:id', async (req,res) => {
 
-  const { errors, data } = await utils.validateAlbum(albumVault, req.body, req.file, {
-    excludeId: req.params.id,
-    coverRequired: false
+    if (!ObjectId.isValid(req.params.id)) {
+      return renderError(res,404,'Album not found','/home/1');
+    }
+
+    const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
+
+    if (!album) {
+      return renderError(res,404,'Album not found','/home/1');
+    }
+
+    const songs = await songVault.find({album:album.name}).toArray();
+
+    res.render('detail', { 
+      album, 
+      songs 
+    });
   });
+  
 
-  if (Object.keys(errors).length > 0) {
-    discardFile();
-   return renderError(res, 400, Object.values(errors).join('. '), `/edit/${req.params.id}`);
-  }
+  //Add Song
+  router.post('/detail/:id/songs', async (req, res) => {
+      console.log('POST recibido', req.params.id, req.body);
 
-  const changes = { ...data, releaseDate: utils.swapDateFormat(data.releaseDate) };
-  if (req.file) changes.cover = req.file.filename;
+        if (!ObjectId.isValid(req.params.id)) {
+          return renderError(res, 404, 'Album not found','/home/1');
+        }
 
-  await albumVault.updateOne({ _id: album._id }, { $set: changes });
+      const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
 
-  if (req.file && album.cover) {
-    fs.unlink(path.join('uploads', album.cover), () => {});
-  }
-
-  if (data.name !== album.name) {
-    await songVault.updateMany({ album: album.name }, { $set: { album: data.name } });
-    await albumVault.updateOne({ name: 'albumList', list: album.name }, { $set: { 'list.$': data.name } });
-  }
-
-  renderMessage(res, 200, 'Album updated', `The album "${data.name}" has been updated successfully.`, [
-    { url: `/detail/${req.params.id}`, text: 'Back to album' },
-    { url: '/home', text: 'Back to home' }
-  ]);
-});
-
-
-/*START DEATIL PAGE OPERATIONS -------------------- */
-router.get('/detail/:id', async (req,res) => {
-
-if (!ObjectId.isValid(req.params.id)) {
-    return renderError(res,404,'Album not found','/home/1');
-  }
-
-  const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
-
-if (!album) {
-    return renderError(res,404,'Album not found','/home/1');
-  }
-
-  const songs = await songVault
-    .find({album:album.name})
-    .toArray();
-
-  res.render('detail', { album, songs });
-});
- 
-/*new song*/
-router.post('/detail/:id/songs', async (req, res) => {
-    console.log('POST recibido', req.params.id, req.body);
-
-      if (!ObjectId.isValid(req.params.id)) {
+      if (!album) {
         return renderError(res, 404, 'Album not found','/home/1');
       }
 
-    const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
+      const { title, bpm, runtime } = req.body;
 
-    if (!album) {
-      return renderError(res, 404, 'Album not found','/home/1');
-    }
+      const { error, data } = validateSong(req.body);
+        if (error) {
+          return renderError(res, 400, error, `/detail/${req.params.id}`);
+        }
 
-    const { title, bpm, runtime } = req.body;
+      await songVault.insertOne({
+          title: title.trim(),
+          bpm: parseInt(bpm),
+          runtime: runtime.trim(),
+          album: album.name
+      });
 
-    const { error, data } = validateSong(req.body);
-       if (error) {
-        return renderError(res, 400, error, `/detail/${req.params.id}`);
+      res.redirect(`/detail/${req.params.id}`);
+  });
+
+
+  //Delete Song
+  router.get('/detail/:id/songs/:songId/delete/confirm', async (req, res) => {
+      if (!ObjectId.isValid(req.params.id) || !ObjectId.isValid(req.params.songId)) {
+        return renderError(res, 404, 'Song not found', `/detail/${req.params.id}`);
       }
 
-    await songVault.insertOne({
-        title: title.trim(),
-        bpm: parseInt(bpm),
-        runtime: runtime.trim(),
-        album: album.name
-    });
+      const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
+      if (!album) {
+        return renderError(res, 404, 'Album not found', `/detail/${req.params.id}`);
+      }
 
-    res.redirect(`/detail/${req.params.id}`);
-});
+      const song = await songVault.findOne({
+          _id: new ObjectId(req.params.songId),
+          album: album.name
+      });
+      if (!song) {
+        return renderError(res, 404, 'Song not found', `/detail/${req.params.id}`);
+      }
 
-/*delete song*/
-router.get('/detail/:id/songs/:songId/delete/confirm', async (req, res) => {
-    if (!ObjectId.isValid(req.params.id) || !ObjectId.isValid(req.params.songId)) {
-      return renderError(res, 404, 'Song not found', `/detail/${req.params.id}`);
-    }
+      res.render('confirmdeletesong', {
+          song,
+          albumName: album.name,
+          albumId: req.params.id,
+          songId: req.params.songId
+      });
+  });
 
-    const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
-    if (!album) {
-      return renderError(res, 404, 'Album not found', `/detail/${req.params.id}`);
-    }
 
-    const song = await songVault.findOne({
-        _id: new ObjectId(req.params.songId),
-        album: album.name
-    });
-    if (!song) {
-      return renderError(res, 404, 'Song not found', `/detail/${req.params.id}`);
-    }
-
-    res.render('confirmdeletesong', {
-        song,
-        albumName: album.name,
-        albumId: req.params.id,
-        songId: req.params.songId
-    });
-});
-router.post('/detail/:id/songs/:songId/delete', async (req, res) => {
-
- if (!ObjectId.isValid(req.params.songId)) {
-    return renderError(res,404,'Song not found',`/detail/${req.params.id}`);
-  }
-
-  await songVault.deleteOne({ _id: new ObjectId(req.params.songId) });
-
-  res.redirect(`/detail/${req.params.id}`);
-});
-
-/*edit song*/
-router.get('/detail/:id/songs/:songId/edit', async (req, res) => {
+  router.post('/detail/:id/songs/:songId/delete', async (req, res) => {
 
   if (!ObjectId.isValid(req.params.songId)) {
-    return renderError(res,404,'Song not found',`/detail/${req.params.id}`);
-  }
-
-  const song = await songVault.findOne({ _id: new ObjectId(req.params.songId) });
-
-  if (!song) {
-    return renderError(res,404,'Song not found',`/detail/${req.params.id}`);
-  }
-
-  res.render('editSong', {
-    ...song,
-    songId: song._id.toString(),
-    album_Id: req.params.id
-  });
-});
-
-router.post('/detail/:id/songs/:songId/edit/confirm', async (req, res) => {
-    const editUrl = `/detail/${req.params.id}/songs/${req.params.songId}/edit`;
-
-    if (!ObjectId.isValid(req.params.id) || !ObjectId.isValid(req.params.songId)) {
-        return renderError(res, 404, 'Song not found', `/detail/${req.params.id}`);
+      return renderError(res,404,'Song not found',`/detail/${req.params.id}`);
     }
 
-    const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
-    if (!album) {
-        return renderError(res, 404, 'Album not found', '/home/1');
+    await songVault.deleteOne({ _id: new ObjectId(req.params.songId) });
+
+    res.redirect(`/detail/${req.params.id}`);
+  });
+//------------------------------------------------------------------------------------------------------------------
+
+
+
+// EDIT SONG PAGE ------------------------------------------------------------------------------------------------------
+  router.get('/detail/:id/songs/:songId/edit', async (req, res) => {
+
+    if (!ObjectId.isValid(req.params.songId)) {
+      return renderError(res,404,'Song not found',`/detail/${req.params.id}`);
     }
 
     const song = await songVault.findOne({ _id: new ObjectId(req.params.songId) });
+
     if (!song) {
-        return renderError(res, 404, 'Song not found', `/detail/${req.params.id}`);
+      return renderError(res,404,'Song not found',`/detail/${req.params.id}`);
     }
 
-    const { error, data } = validateSong(req.body);
-    if (error) {
-        return renderError(res, 400, error, editUrl);
-    }
+    let albumId = req.params.id;
 
-    res.render('confirmeditsong', {
-        old: song,
-        new: data,
-        albumId: req.params.id,
-        songId: req.params.songId
+    res.render('editSong', {
+      albumId,
+      ...song,
+      songId: song._id.toString(),
+      album_Id: req.params.id
     });
-});
+  });
 
-router.post('/detail/:id/songs/:songId/edit', async (req, res) => {
-    const editUrl = `/detail/${req.params.id}/songs/${req.params.songId}/edit`;
 
-    if (!ObjectId.isValid(req.params.id) || !ObjectId.isValid(req.params.songId)) {
-        return renderError(res, 404, 'Song not found', `/detail/${req.params.id}`);
-    }
+  router.post('/detail/:id/songs/:songId/edit/confirm', async (req, res) => {
+      const editUrl = `/detail/${req.params.id}/songs/${req.params.songId}/edit`;
 
-    const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
-    if (!album) {
-        return renderError(res, 404, 'Song not found', '/home/1');
-        }
+      if (!ObjectId.isValid(req.params.id) || !ObjectId.isValid(req.params.songId)) {
+          return renderError(res, 404, 'Song not found', `/detail/${req.params.id}`);
+      }
 
-    const { error, data } = validateSong(req.body);
-    if (error) {
-        return renderError(res, 400, error, editUrl);
-    }
+      const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
+      if (!album) {
+          return renderError(res, 404, 'Album not found', '/home/1');
+      }
 
-    const songId = new ObjectId(req.params.songId);
+      const song = await songVault.findOne({ _id: new ObjectId(req.params.songId) });
+      if (!song) {
+          return renderError(res, 404, 'Song not found', `/detail/${req.params.id}`);
+      }
 
-    await songVault.updateOne(
-        { _id: songId, album: album.name },
-        { $set: data }
-    );
+      const { error, data } = validateSong(req.body);
+      if (error) {
+          return renderError(res, 400, error, editUrl);
+      }
 
-    res.redirect(`/detail/${req.params.id}`);
-});
+      res.render('confirmeditsong', {
+          old: song,
+          new: data,
+          albumId: req.params.id,
+          songId: req.params.songId
+      });
+  });
+
+
+  router.post('/detail/:id/songs/:songId/edit', async (req, res) => {
+      const editUrl = `/detail/${req.params.id}/songs/${req.params.songId}/edit`;
+
+      if (!ObjectId.isValid(req.params.id) || !ObjectId.isValid(req.params.songId)) {
+          return renderError(res, 404, 'Song not found', `/detail/${req.params.id}`);
+      }
+
+      const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
+      if (!album) {
+          return renderError(res, 404, 'Song not found', '/home/1');
+          }
+
+      const { error, data } = validateSong(req.body);
+      if (error) {
+          return renderError(res, 400, error, editUrl);
+      }
+
+      const songId = new ObjectId(req.params.songId);
+
+      await songVault.updateOne(
+          { _id: songId, album: album.name },
+          { $set: data }
+      );
+
+      res.redirect(`/detail/${req.params.id}`);
+  });
+//------------------------------------------------------------------------------------------------------------------
+
 
 export default router;

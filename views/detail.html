@@ -34,6 +34,7 @@
                             <li><strong><u>Release Date</u></strong>: {{album.releaseDate}}</li>
                             <li><strong><u>Author</u></strong>: {{album.author}}</li>
                             <li><strong><u>Description</u></strong>: {{album.description}}</li>
+                            <div id="albumId" class="hidden">{{album._id}}</div> <!-- Used in detailApp -->
                         </ul>
                     </div>  
 
@@ -46,27 +47,33 @@
                     <div class="col-md-12 col-lg-12 mb-12">
                         <ul>
                             {{#songs}}
-                                <li>{{title}} <br>
-                                    runtime: {{runtime}}, BPM: {{bpm}} <br>
+                                <div id="{{title}}" class="slot">
 
-                                <!-- button to edit -->    
-                                <button type="submit" class="btn btn-primary">
-                                    <a href="/detail/{{album._id}}/songs/{{_id}}/edit">Edit</a>
-                                </button>         
-                                <!-- button to delete -->     
-                                <form method="GET" action="/detail/{{album._id}}/songs/{{_id}}/delete/confirm" style="display:inline;">                  
-                                    <button type="submit" class="btn btn-primary">
-                                        <a>Delete</a>
-                                    </button>
-                                </form>
-                            </li>
+                                    <div style="margin-bottom: 4%" class="editForm hidden"></div>
+                                    
+                                    <li class="song">{{title}} <br>
+                                            runtime: {{runtime}}, BPM: {{bpm}} <br>
+
+                                        <!-- button to edit -->    
+                                        <button type="submit" class="btn btn-primary" onclick= "loadEditForm(`{{_id}}`, `{{title}}`)">
+                                            Edit
+                                        </button>         
+                                        <!-- button to delete -->     
+                                        <form method="GET" action="/detail/{{album._id}}/songs/{{_id}}/delete/confirm" style="display:inline;">                  
+                                            <button type="submit" class="btn btn-primary">
+                                                <a>Delete</a>
+                                            </button>
+                                        </form>
+                                    </li>
+                                    
+                                </div>
                             {{/songs}}
                         </ul>
                     </div>
                         
 
                     <!-- single video title -->
-                    <div class="col-md-12 col-lg-12 mb-5 mb-md-0">
+                    <div style="margin-top: 5%" class="col-md-12 col-lg-12 mb-5 mb-md-0">
                        <h2>Lead Single</h2>
                     </div>
                     
@@ -131,5 +138,7 @@
                 </div>
             </div>
         </section>
+
+        <script src="/js/detailApp.js"></script> 
 
 {{>footer}}
