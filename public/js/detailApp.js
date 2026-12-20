@@ -1,6 +1,6 @@
-const spinner = document.getElementById("spinnerContainer");
-
 async function loadEditForm (songId, songTitle) {  
+
+  const spinner = document.getElementById(`spinnerContainer${songTitle}`);
   const albumId = document.getElementById("albumId").innerText;
   const songSlot = document.getElementById(songTitle);
   let song = songSlot.querySelector('.song');
@@ -14,13 +14,17 @@ async function loadEditForm (songId, songTitle) {
   formSpot.classList.remove('hidden');
   formSpot.innerHTML = editForm;
   spinner.classList.add('hidden');
+  
 }
 
+
 function hideEditForm (songTitle) {
+
   let songSlot = document.getElementById(songTitle);
   let song = songSlot.querySelector('.song');
   let formSpot = songSlot.querySelector('.editForm');
   
   song.classList.remove('hidden');
   formSpot.classList.add('hidden');
+
 }
