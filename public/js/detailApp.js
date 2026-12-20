@@ -14,6 +14,8 @@ async function loadEditForm (songId, songTitle) {
   formSpot.classList.remove('hidden');
   formSpot.innerHTML = editForm;
   spinner.classList.add('hidden');
+
+  console.log(`Editing Song: ${songTitle}`);
   
 }
 
@@ -26,5 +28,6 @@ function hideEditForm (songTitle) {
   
   song.classList.remove('hidden');
   formSpot.classList.add('hidden');
+  console.log(`Canceled Edit on Song: ${songTitle}`);
 
 }
