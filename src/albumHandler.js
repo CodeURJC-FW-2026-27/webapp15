@@ -75,3 +75,5 @@ export async function validateAlbum(albumVault, body, file, { excludeId = null, 
 
   return { errors, data: { name, author, genre, leadSingle, releaseDate, description } };
 }
+
+
