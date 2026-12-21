@@ -17,22 +17,36 @@ export function swapDateFormat(date) {
   return date.split('-').reverse().join('-');
 }
 
+export async function validateAlbumName(albumVault,rawName,exclnudeId = null) { //async is for use await for mongodb
+  const name = (rawName || '').trim();
+
+  if (name === '') { //check is name is empty 
+    return 'The name is a required field'; 
+  } 
+
+  if (name[0] !== name[0].toUpperCase() || name[0] === name[0].toLowerCase()) { //check if first letter of name is capital letter
+    return 'The name must start with a capital letter';
+  }
+  const filter = { lowerCaseName: name.toLowerCase() }; //check if name already exists is lowercase,halo,HALO,Halo
+
+   if (excludeId) filter._id = { $ne: new ObjectId(excludeId) };//if we edit an album it lets us save it with the same name
+
+
+  if await albumVault.findOne(filter)) {
+    return 'An album with that name already exists';
+  }
+  return null;
+}
+
 
 export async function validateAlbum(albumVault, body, file, { excludeId = null, coverRequired = true } = {}) {
   const errors = {};
 
-  const name = (body.name || '').trim();
-  if (name === '') {
-    errors.name = 'The name is a required field';
-  } else if (name[0] !== name[0].toUpperCase() || name[0] === name[0].toLowerCase()) {
-    errors.name = 'The name must start with a capital letter';
-  } else {
-    let lowerCaseName = name.toLowerCase();
-    const filter = { lowerCaseName };
-    if (excludeId) filter._id = { $ne: new ObjectId(excludeId) };
-    if (await albumVault.findOne(filter)) {
-      errors.name = 'An album with that name already exists';
-    }
+  const name = (body.name || '').trim(); //save at name what the user enter at name
+
+  const nameError = await validateAlbumName(albumVault, name, excludeId);
+
+  if (nameError) errors.name = nameError;
   }
 
   const author = (body.author || '').trim();
