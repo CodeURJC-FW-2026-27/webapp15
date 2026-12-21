@@ -17,7 +17,7 @@ export function swapDateFormat(date) {
   return date.split('-').reverse().join('-');
 }
 
-export async function validateAlbumName(albumVault,rawName,exclnudeId = null) { //async is for use await for mongodb
+export async function validateAlbumName(albumVault,rawName,excludeId = null) { //async is for use await for mongodb
   const name = (rawName || '').trim();
 
   if (name === '') { //check is name is empty 
@@ -32,7 +32,7 @@ export async function validateAlbumName(albumVault,rawName,exclnudeId = null) { 
    if (excludeId) filter._id = { $ne: new ObjectId(excludeId) };//if we edit an album it lets us save it with the same name
 
 
-  if await albumVault.findOne(filter)) {
+  if (await albumVault.findOne(filter)) {
     return 'An album with that name already exists';
   }
   return null;
@@ -47,7 +47,7 @@ export async function validateAlbum(albumVault, body, file, { excludeId = null, 
   const nameError = await validateAlbumName(albumVault, name, excludeId);
 
   if (nameError) errors.name = nameError;
-  }
+  
 
   const author = (body.author || '').trim();
   if (author === '') errors.author = 'The author is a required field';

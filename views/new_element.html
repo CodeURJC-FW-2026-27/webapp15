@@ -74,14 +74,6 @@
                      </div>
 
                      <div class="field col-lg-6 col-md-10 ">
-                      <label for="inputSongNumber">Song Number</label>
-                      <input type="number" id="inputSongNumber" class="form-control" name="songNumber"
-                         value="{{values.songNumber}}" title="This field is required" required min="1" max="100" step="1"
-                         placeholder="Song Number">
-                         {{#errors.songNumber}}<div class="text-danger">{{errors.songNumber}}</div>{{/errors.songNumber}}
-                     </div>
-
-                     <div class="field col-lg-6 col-md-10 ">
                        <label for="Description">Description</label>
                        <textarea id="Description" rows="3" class="form-control" name="description"
                         title="This field is required" required minlength="50" maxlength="500"
@@ -89,10 +81,10 @@
                        {{#errors.description}}<div class="text-danger">{{errors.description}}</div>{{/errors.description}}
                     </div>
 
-                       <div class="formButtons col-12 d-flex justify-content-center gap-3 mb-5">
+                    <div class="formButtons col-12 d-flex justify-content-center gap-3 mb-5">
                         <button type="submit" class="btn btn-primary">Save</button>
-                        <a href="{{cancelUrl}}" class="btn btn-primary">Cancel</a>
-                      </div>
+                        <a href="{{cancelUrl}}" class="btn btn-primary">Cancel</a
+                    </div>
 
                     </form>
                 </div>      
