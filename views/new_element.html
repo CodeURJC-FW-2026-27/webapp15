@@ -15,74 +15,95 @@
                       <div class="divider-custom-icond"><i class="fas fa-star"></i></div>
                       <div class="divider-custom-lined"></div>
                   </div>
-                <!--Form for creation page-->
+                <!--Form for creation and edition page-->
                 <div> 
-                   <form class="row justify-content-center g-4" method="POST" action="{{action}}" enctype="multipart/form-data"><!--post is for join with JS, action is the directon where the form is, and envtype is for multer -->
-                   
+                   <!-- novalidate: the browser does not show its own messages, the errors are shown with Bootstrap by albumForm.js -->
+                   <form id="albumForm" class="row justify-content-center g-4" method="POST" action="{{action}}"
+                         enctype="multipart/form-data" novalidate data-album-id="{{albumId}}" onsubmit="saveAlbum(event)">
 
                         <div class="field col-lg-6 col-md-10 ">
-                          <label for="inputName">Album Name</label>
+                          <label for="inputName" class="form-label text-white">Album Name</label>
                           <input type="text" id="inputName" class="form-control" name="name"
                            value="{{values.name}}" required pattern="[A-ZÁÉÍÓÚÑ].*" 
-                           title="Must start with a capital letter and this field is required" placeholder="Album Name"> 
-                           {{#errors.name}}<div class="text-danger">{{errors.name}}</div>{{/errors.name}}
+                           title="The name must start with a capital letter" placeholder="Album Name"
+                           oninput="checkAlbumName()">
+                          <div id="inputNameError" class="invalid-feedback"></div>
                          </div>
                          
-                          <!-- title is the message user see and value is for save whats user wrote in case of error -->
                          <div class="field col-lg-6 col-md-10 ">
-                          <label for="inputAuthor">Author</label>
+                          <label for="inputAuthor" class="form-label text-white">Author</label>
                           <input type="text" id="inputAuthor" class="form-control" name="author"
-                          value="{{values.author}}" title="This field is required" required maxlength="100" placeholder="Author">
-                         {{#errors.author}}<div class="text-danger">{{errors.author}}</div>{{/errors.author}}
+                          value="{{values.author}}" required maxlength="100" placeholder="Author"
+                          oninput="validateField(this)">
+                          <div id="inputAuthorError" class="invalid-feedback"></div>
                          </div>
 
                         <div class="field col-lg-6 col-md-10 ">
-                         <label for="select" class="form-label">Genre</label>
-                         <select id="select" name="genre" class="form-control" title="This field is required" required>
+                         <label for="inputGenre" class="form-label text-white">Genre</label>
+                         <select id="inputGenre" name="genre" class="form-control" required onchange="validateField(this)">
                          <option value="">Select a genre</option>
                          {{#genreOptions}}
                          <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
                          {{/genreOptions}}
                          </select>
-                         {{#errors.genre}}<div class="text-danger">{{errors.genre}}</div>{{/errors.genre}}
+                         <div id="inputGenreError" class="invalid-feedback"></div>
                         </div>
 
                         <div class="field col-lg-6 col-md-10 ">
-                         <label for="inputAlbumCover">Album Cover</label>
-                         <input type="file" id="inputAlbumCover" class="form-control" name="cover"
-                         accept="image/*" title="Upload an image" {{^isEdit}}required{{/isEdit}}>
-                         {{#isEdit}}<small class="text-white">Leave empty to keep the current image</small>{{/isEdit}}
-                         {{#errors.cover}}<div class="text-danger">{{errors.cover}}</div>{{/errors.cover}}
+                         <label for="inputAlbumCover" class="form-label text-white">Album Cover</label>
+                         <!-- Drop zone: the image can also be dragged here from the file explorer -->
+                         <div id="dropZone" class="dropZone"
+                              ondragover="highlightDropZone(event)" ondragleave="unhighlightDropZone()" ondrop="dropCover(event)">
+                            <p class="mb-2 text-white"><i class="bi bi-cloud-arrow-up"></i> Drag an image here or select it</p>
+                            <input type="file" id="inputAlbumCover" class="form-control" name="cover"
+                              accept="image/*" {{^isEdit}}required{{/isEdit}} onchange="selectCover()">
+                            <div id="inputAlbumCoverError" class="invalid-feedback"></div>
+                         </div>
+
+                         <!-- Preview of the selected image (or of the current one when editing) -->
+                         <div id="coverPreview" class="coverPreview {{^values.cover}}d-none{{/values.cover}}">
+                            <img id="coverPreviewImage" src="{{#values.cover}}/uploads/{{values.cover}}{{/values.cover}}" alt="Cover preview">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="removeSelectedCover()">
+                              <i class="bi bi-trash"></i> Remove image
+                            </button>
+                         </div>
+                         <!-- Tells the server that the current image has been removed (only when editing) -->
+                         <input type="hidden" id="removeCover" name="removeCover" value="false">
                        </div>
 
                      <div class="field col-lg-6 col-md-10 ">
-                      <label for="inputLeadSingle">Lead Single Youtube Link</label>
+                      <label for="inputLeadSingle" class="form-label text-white">Lead Single Youtube Link</label>
                       <input type="url" id="inputLeadSingle" class="form-control" name="leadSingle"
                         value="{{values.leadSingle}}" required
-                        pattern="https://www.youtube\.com/embed/[A-Za-z0-9_\-]{11}"
-                        title="Format: https://www.youtube.com/embed/XXXXXXXXXXX"
-                        placeholder="Lead Single (Youtube Video Link)">
-                       {{#errors.leadSingle}}<div class="text-danger">{{errors.leadSingle}}</div>{{/errors.leadSingle}}
+                        pattern="https://www\.youtube\.com/embed/[A-Za-z0-9_\-]{11}"
+                        title="The link must have the format https://www.youtube.com/embed/XXXXXXXXXXX"
+                        placeholder="Lead Single (Youtube Video Link)"
+                        oninput="validateField(this)">
+                      <div id="inputLeadSingleError" class="invalid-feedback"></div>
                      </div>
 
 
                      <div class="field col-lg-6 col-md-10 ">
-                         <label for="inputDate">Publication Date</label>
+                         <label for="inputDate" class="form-label text-white">Publication Date</label>
                          <input type="date" id="inputDate" class="form-control" name="releaseDate"
-                           value="{{values.releaseDate}}" title="This field is required" required min="1900-01-01">
-                          {{#errors.releaseDate}}<div class="text-danger">{{errors.releaseDate}}</div>{{/errors.releaseDate}}
+                           value="{{values.releaseDate}}" required min="1900-01-01"
+                           onchange="validateField(this)">
+                         <div id="inputDateError" class="invalid-feedback"></div>
                      </div>
 
                      <div class="field col-lg-6 col-md-10 ">
-                       <label for="Description">Description</label>
-                       <textarea id="Description" rows="3" class="form-control" name="description"
-                        title="This field is required" required minlength="50" maxlength="500"
-                        placeholder="Description">{{values.description}}</textarea>
-                       {{#errors.description}}<div class="text-danger">{{errors.description}}</div>{{/errors.description}}
+                       <label for="inputDescription" class="form-label text-white">Description</label>
+                       <textarea id="inputDescription" rows="3" class="form-control" name="description"
+                        required minlength="50" maxlength="500"
+                        placeholder="Description" oninput="validateField(this)">{{values.description}}</textarea>
+                       <div id="inputDescriptionError" class="invalid-feedback"></div>
                     </div>
 
                     <div class="formButtons col-12 d-flex justify-content-center gap-3 mb-5">
-                        <button type="submit" class="btn btn-primary">Save</button>
+                        <button type="submit" id="saveButton" class="btn btn-primary">
+                          <span id="saveSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                          Save
+                        </button>
                         <a href="{{cancelUrl}}" class="btn btn-primary">Cancel</a>
                     </div>
 
@@ -91,10 +112,11 @@
         
             </div>
 
-        
-
         </main>
 
 
 {{>errorModal}}
+
+        <script src="/js/albumForm.js"></script>
+
 {{>footer}}
