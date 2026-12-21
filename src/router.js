@@ -323,6 +323,40 @@ const upload = multer({ storage });
     });
   });
   
+  // **********************************************VALIDATIONS****************************
+    async function validateSongTitle(songVault, albumName, title, excludeId = null){
+    const clean = (title ?? '').trim();
+
+    if (clean === '') return 'Title is required';
+    if(clean.length > 100) return 'Max title length is 100';
+
+    const filter = {album: albumName, title: clean};
+    if (excludeId) filter._id = {$ne: new ObjectId(excludeId)};
+
+    const existing = await songVault.findOne(filter);
+    if (existing) return 'There already exists a song with this title in this album';
+
+    return null
+  }
+
+  router.get('/checkSongTitle', async (req, res) => {
+    const excludeId = ObjectId.isValid(req.query.excludeId) ? req.query.excludeId : null;
+
+    if (!ObjectId.isValid(req.query.albumId)) {
+      return res.json({ valid: false, message: 'Album not valid'});
+    }
+
+    const album = await albumVault.findOne({ _id: new ObjectId(req.query.albumId)});
+    if (!album){
+      return res,json({ valid: false, message: 'Album not found'});
+    }
+
+    const error = await validateSongTitle(albumVault, album.name, req.query.title, excludeId);
+
+    res.json({ valid: error === null, message: error ?? '' });
+  });
+
+  // *********************************************END VALIDATIONS********************************************
 
   //Add Song
   router.post('/processNewSong/:id', async (req, res) => {
@@ -339,18 +373,23 @@ const upload = multer({ storage });
       const { error, data } = validateSong(req.body);
          if (error) {
           return res.status(404).json({ ok: false, message: error})
-        }
+      }
 
-        const song = {
-          title: data.title.trim(),
-          bpm: parseInt(data.bpm),
-          runtime: req.body.runtime.trim(),
-          album: album.name
-        };
+      const titleError =await validateSongTitle(songVault, album.name, req.body.title);
+      if(titleError){
+        return res.status(400).json({ ok: false, message: titleError});
+      }
 
-        const result = await songVault.insertOne(song);
+      const song = {
+        title: data.title.trim(),
+        bpm: parseInt(data.bpm),
+        runtime: req.body.runtime.trim(),
+        album: album.name
+      };
 
-        res.json({ ...song, _id: result.insertedId});
+      const result = await songVault.insertOne(song);
+
+      res.json({ ...song, _id: result.insertedId});
     } catch (error) {
       console.error(error);
       res.status(500).json({ ok: false, message: 'Error'})
