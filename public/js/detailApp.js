@@ -224,3 +224,22 @@ function showAlbumError(message) {
   list.appendChild(item);
   bootstrap.Modal.getOrCreateInstance(document.getElementById('errorModal')).show();
 } 
+// validate while writing
+const titleInput = document.querySelector('.songForm input[name="title]');
+const titleMsg = document.getElementById('titleMessage')
+
+let timer;
+titleInput.addEventListener('input', () =>{
+  clearTimeout(timer);
+  timer= setTimeout(async () => {
+    const params = new URLSearchParams({albumId: id, title: titleInput.value});
+    try{
+      const response = await fetch(`/checkSongTitle?${params}`);
+      const result = await response.json();
+      titleMsg.textContent = result.message;
+      titleInput.classList.toggle('is-invalid', !result.valid);
+    } catch (e) {
+      console.error(e);
+    }
+  }, 300)
+});

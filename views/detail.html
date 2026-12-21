@@ -121,9 +121,10 @@
 
                     <!-- add song form -->
                     <div class="col-md-12 col-lg-12" style="padding-left:5%">
-                        <form onsubmit="processNewSong(event)" method="POST">
+                        <form onsubmit="processNewSong(event)" method="POST" class="songForm">
                             <label for="Sname" class="songformd">Song name:</label><br>
                             <input type="text" id="Sname" name="title" placeholder="Title" maxlength="60" required><br>
+                            <div id="titleMessage" class="invalid-feedback"></div>
 
                             <label for="Sruntime" class="songformd">Song runtime:</label><br>
                             <input type="text" id="Sruntime" name="runtime" placeholder="Duration (e.g., 3:45)" pattern="[0-9]{1,2}:[0-5][0-9]" title="incorrect format. pattern is m:ss, e.g., 3:45" maxlength="5" required><br>
