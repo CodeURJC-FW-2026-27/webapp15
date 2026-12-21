@@ -180,9 +180,7 @@ const upload = multer({ storage });
 
 
 // HELPER FUNCTIONS FOR NEW ALBUM PAGE ------------------------------------------------------------------------------
-  function renderMessage(res, status, title, message, links) {
-    res.status(status).render('message', { title, message, links });
-  }
+ 
   function renderNotFound(res) {
     return renderError(res, 404, 'Album not found', '/home/1');
   }
@@ -191,6 +189,7 @@ const upload = multer({ storage });
     const isEdit = albumId !== null;
     res.render('new_element', {
       isEdit,
+      albumId: isEdit ? albumId : '',
       formTitle: isEdit ? 'Edit Album' : 'New Album',
       action: isEdit ? `/edit/${albumId}` : '/new_element',
       cancelUrl: isEdit ? `/detail/${albumId}` : '/home',
@@ -199,6 +198,13 @@ const upload = multer({ storage });
       genreOptions: utils.GENRES.map(g => ({ ...g, selected: g.value === values.genre }))
     });
   }
+  // AJAX: checks the album name while the user is typing
+  router.get('/checkAlbumName', async (req, res) => {
+    const excludeId = ObjectId.isValid(req.query.excludeId) ? req.query.excludeId : null;
+    const error = await utils.validateAlbumName(albumVault, req.query.name, excludeId);
+
+    res.json({ valid: error === null, message: error ?? '' });
+  });
 //---------------------------------------------------------------------------------------------------
 
 
@@ -212,8 +218,8 @@ const upload = multer({ storage });
     const { errors, data } = await utils.validateAlbum(albumVault, req.body, req.file);
 
     if (Object.keys(errors).length > 0) {
-      if (req.file) fs.unlink(req.file.path, () => {});
-    return renderError(res, 400, Object.values(errors).join('. '), '/new_element');
+           if (req.file) fs.unlink(req.file.path, () => {});
+      return res.status(400).json({ valid: false, errors });
     }
 
     const result = await albumVault.insertOne({
@@ -223,10 +229,8 @@ const upload = multer({ storage });
       lowerCaseName: data.name.toLowerCase()
     });
 
-    renderMessage(res, 200, 'Album created', `The album "${data.name}" has been created successfully.`, [
-      { url: `/detail/${result.insertedId}`, text: 'View album' },
-      { url: '/home', text: 'Back to home' }
-    ]);
+    albumsDocumentCount = await albumVault.countDocuments();
+    res.json({ valid: true, url: `/detail/${result.insertedId}` });
   });
 //-------------------------------------------------------------------------------------------------------
 
@@ -249,39 +253,50 @@ const upload = multer({ storage });
   router.post('/edit/:id', upload.single('cover'), async (req, res) => {
     const discardFile = () => { if (req.file) fs.unlink(req.file.path, () => {}); };
 
-    if (!ObjectId.isValid(req.params.id)) { discardFile(); return renderNotFound(res); }
+      if (!ObjectId.isValid(req.params.id)) {
+      discardFile();
+      return res.status(404).json({ valid: false, errors: { album: 'Album not found' } });
+    }
 
     const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
-    if (!album) { discardFile(); return renderNotFound(res); }
-
+    if (!album) {
+      discardFile();
+      return res.status(404).json({ valid: false, errors: { album: 'Album not found' } });
+    }
     const { errors, data } = await utils.validateAlbum(albumVault, req.body, req.file, {
       excludeId: req.params.id,
       coverRequired: false
     });
 
     if (Object.keys(errors).length > 0) {
-      discardFile();
-    return renderError(res, 400, Object.values(errors).join('. '), `/edit/${req.params.id}`);
+           discardFile();
+      return res.status(400).json({ valid: false, errors });
     }
 
-    const changes = { ...data, releaseDate: utils.swapDateFormat(data.releaseDate) };
-    if (req.file) changes.cover = req.file.filename;
+    const changes = {
+      ...data,
+      releaseDate: utils.swapDateFormat(data.releaseDate),
+      lowerCaseName: data.name.toLowerCase()
+    };
+
+    if (req.file) {
+      changes.cover = req.file.filename;
+    } else if (req.body.removeCover === 'true') {
+      changes.cover = null;
+    }
 
     await albumVault.updateOne({ _id: album._id }, { $set: changes });
 
-    if (req.file && album.cover) {
+    // The old cover is deleted if it has been replaced or removed
+    if (album.cover && changes.cover !== undefined) {
       fs.unlink(path.join('uploads', album.cover), () => {});
     }
 
     if (data.name !== album.name) {
       await songVault.updateMany({ album: album.name }, { $set: { album: data.name } });
-      await albumVault.updateOne({ name: 'albumList', list: album.name }, { $set: { 'list.$': data.name } });
     }
 
-    renderMessage(res, 200, 'Album updated', `The album "${data.name}" has been updated successfully.`, [
-      { url: `/detail/${req.params.id}`, text: 'Back to album' },
-      { url: '/home', text: 'Back to home' }
-    ]);
+    res.json({ valid: true, url: `/detail/${req.params.id}` });
   });
 //------------------------------------------------------------------------------------------------------------------
 

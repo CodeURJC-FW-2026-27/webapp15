@@ -60,8 +60,8 @@ export async function validateAlbum(albumVault, body, file, { excludeId = null, 
   const leadSingle = (body.leadSingle || '').trim();
   if (leadSingle === '') {
     errors.leadSingle = 'The YouTube link is a required field';
-  } else if (!/^https:\/\/youtu\.be\/[A-Za-z0-9_-]{11}$/.test(leadSingle)) {
-    errors.leadSingle = 'Enter a link of the type https://youtu.be/XXXXXXXXXXX';
+  } else if (!/^https:\/\/www\.youtube\.com\/embed\/[A-Za-z0-9_-]{11}$/.test(leadSingle)) {
+    errors.leadSingle = 'Enter a link of the type https://www.youtube.com/embed/XXXXXXXXXXX';
   }
 
   const releaseDate = body.releaseDate || '';
