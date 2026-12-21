@@ -311,36 +311,48 @@ const upload = multer({ storage });
 
   //Add Song
   router.post('/processNewSong/:id', async (req, res) => {
-      console.log('POST received', req.params.id, req.body);
-  
-      let { title, bpm, runtime } = req.body;
-  
-      const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
-  
-      let response ={
-        title: title.trim(),
-        bpm: parseInt(bpm),
-        runtime: runtime.trim(),
-        album: album.name
+    try{
+      if (!ObjectId.isValid(req.params.id)) {
+          return res.status(404).json({ ok: false, message: 'Album not found'})
       }
-  
-      await songVault.insertOne(response);
-  
-      res.json(response);
-  
+
+      const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
+      if (!album) {
+        return res.status(404).json({ ok: false, message: 'Album not found'})
+      }
+
+      const { error, data } = validateSong(req.body);
+         if (error) {
+          return res.status(404).json({ ok: false, message: error})
+        }
+
+        const song = {
+          title: data.title.trim(),
+          bpm: parseInt(data.bpm),
+          runtime: req.body.runtime.trim(),
+          album: album.name
+        };
+
+        const result = await songVault.insertOne(song);
+
+        res.json({ ...song, _id: result.insertedId});
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ ok: false, message: 'Error'})
+    }
   });
   
   
       //errors
         /*if (!ObjectId.isValid(req.params.id)) {
           return renderError(res, 404, 'Album not found','/home/1');
-        }
+        }                                 done
   
       const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
   
       if (!album) {
         return renderError(res, 404, 'Album not found','/home/1');
-      }
+      }                              done
   
       //const { title, bpm } = req.body;
   
@@ -391,15 +403,15 @@ const upload = multer({ storage });
 
 
   //Delete Song
-  router.get('/detail/:id/songs/:songId/delete/confirm', async (req, res) => {
+/*  router.get('/detail/:id/songs/:songId', async (req, res) => {
       if (!ObjectId.isValid(req.params.id) || !ObjectId.isValid(req.params.songId)) {
         return renderError(res, 404, 'Song not found', `/detail/${req.params.id}`);
-      }
+      }             //done
 
       const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
       if (!album) {
         return renderError(res, 404, 'Album not found', `/detail/${req.params.id}`);
-      }
+      }                //done
 
       const song = await songVault.findOne({
           _id: new ObjectId(req.params.songId),
@@ -407,7 +419,7 @@ const upload = multer({ storage });
       });
       if (!song) {
         return renderError(res, 404, 'Song not found', `/detail/${req.params.id}`);
-      }
+      }                //done
 
       res.render('confirmdeletesong', {
           song,
@@ -415,13 +427,58 @@ const upload = multer({ storage });
           albumId: req.params.id,
           songId: req.params.songId
       });
-  });
+  });*/
+  router.get('/detail/:id/songs/:songId/delete-fragment', async (req, res) =>{
+    try{
+    if (!ObjectId.isValid(req.params.id) || !ObjectId.isValid(req.params.songId)) {
+        return res.status(404).send('Song not found');
+    }
 
+    const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
+      if (!album) {
+        return res.status(404).send('Album not found');
+    }
 
-  router.post('/detail/:id/songs/:songId/delete', async (req, res) => {
+    const song = await songVault.findOne({
+      _id: new ObjectId(req.params.songId),
+      album: album.name
+    });
+    if (!song) {
+      return res.status(404).send('Song not found');
+    }
 
-  if (!ObjectId.isValid(req.params.songId)) {
-      return renderError(res,404,'Song not found',`/detail/${req.params.id}`);
+    res.render('deleteConfirmFragment', { song, layout: false });
+    }
+    catch (error) {
+      console.error(error);
+      res.status(500).send('Error');
+    }
+  })
+
+  router.delete('/detail/:id/songs/:songId/delete', async (req, res) => {
+    try{
+      if (!ObjectId.isValid(req.params.songId) || !ObjectId.isValid(req.params.id)) {
+        return res.status(404).json({ ok: false, message: 'Song not found' });
+      }
+
+      const album =await albumVault.findOne({ _id: new ObjectId(req.params.id) });
+      if (!album) {
+        return res.status(404).json({ ok: false, message: 'Album not found' });
+      }
+
+      const result = await songVault.deleteOne({
+        _id: new ObjectId(req.params.songId),
+        album: album.name
+      })
+      if (result.deletedCount === 0) {
+        return res.status(404).json({ ok: false, message: 'Song not found' });
+      }
+
+      res.json({ ok: true});
+    }
+    catch (error) {
+      console.error(error);
+      res.status(500).json({ ok: false, message: 'Error deleting song' });
     }
 
     await songVault.deleteOne({ _id: new ObjectId(req.params.songId) });

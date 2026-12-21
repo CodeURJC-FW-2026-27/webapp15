@@ -12,13 +12,30 @@ async function processNewSong(event) {
       body: new URLSearchParams(formData),
    })
 
+   if (!response.ok) {
+    let message = 'Error';
+    try{
+      const error = await response.json();
+      message = error.message || message;
+    return
+    } catch (e) {
+
+    }
+    alert(message);
+    return
+   }
+
    const newSongData = await response.json();
 
-   const songVault = document.getElementById('songVault');
-
    const li = document.createElement('li');
+   li.id = newSongData.title;
+
+   const songDiv = document.createElement('div');
+   songDiv.classList.add('song');
+
    const title = document.createElement('span');
    title.textContent = newSongData.title;
+
    const info = document.createElement('span');
    info.textContent = ` runtime: ${newSongData.runtime}, BPM: ${newSongData.bpm}`;
 
@@ -30,25 +47,42 @@ async function processNewSong(event) {
         loadEditForm(newSongData._id, newSongData.title);
     });
 
-   const deleteButton = document.createElement('form');
-    deleteButton.method = 'GET';
-    deleteButton.action = `/detail/${id}/songs/${newSongData._id}/delete/confirm`;
-    deleteButton.style.display = 'inline';
-    deleteButton.innerHTML = '<button type="submit" class="btn btn-primary">Delete</button>';
+   const deleteButton = document.createElement('button');
+    deleteButton.type = 'button';
+    deleteButton.textContent = 'Delete';
+    deleteButton.classList.add('btn', 'btn-primary');
+    deleteButton.addEventListener('click', () => {
+        loadDeleteConfirm(newSongData._id, newSongData.title);
+    });
 
-   li.appendChild(title);
-   li.appendChild(document.createElement('br'));
-   li.appendChild(info);
-   li.appendChild(document.createElement('br'));
-   li.appendChild(editButton);
-   li.appendChild(deleteButton);
+   songDiv.append(
+    title,
+    document.createElement('br'),
+    info,
+    document.createElement('br'),
+    editButton,
+    ' ',
+    deleteButton
+   );
+
+   const formSpot = document.createElement('div');
+   formSpot.classList.add('editForm', 'hidden');
+
+   const spinner = document.createElement('div');
+   spinner.id = `spinnerContainer${newSongData.title}`;
+   spinner.classList.add('hidden');
+   spinner.innerHTML = '<div class="spinner-border" role="status"></div>';
+
+   li.append(songDiv, formSpot, spinner);
 
    songVault.appendChild(li);
 
    event.target.reset();
 }
-
-
+//**********************************************************************************************************
+/* <button type="button" class="btn btn-primary" onclick = "loadDeleteConfirmFragment(`{{_id}}`, `{{title}}`)">
+                                            <a>Delete</a>
+                                        </button>*/
 
 /* <button type="submit" class="btn btn-primary" onclick= "loadEditForm(`{{_id}}`, `{{title}}`)">
                                             Edit
@@ -87,4 +121,60 @@ function hideEditForm (songTitle) {
   formSpot.classList.add('hidden');
   console.log(`Canceled Edit on Song: ${songTitle}`);
 
+}
+
+
+//deleet song from album
+//confirm
+async function loadDeleteConfirm(songId, songTitle){
+  const spinner = document.getElementById(`spinnerContainer${songTitle}`);
+  const albumId = document.getElementById("albumId").innerText;
+  const songSlot = document.getElementById(songTitle);
+  const song = songSlot.querySelector('.song');
+  const formSpot = songSlot.querySelector('.editForm');
+
+  song.classList.add('hidden');
+  spinner.classList.remove('hidden');
+
+  try{
+    const response = await fetch(`/detail/${albumId}/songs/${songId}/delete-fragment`);
+    if (!response.ok) throw new Error(response.status);
+
+    formSpot.innerHTML = await response.text();
+    formSpot.classList.remove('hidden');
+
+    formSpot.querySelector('.confirmYes').addEventListener('click', () => {
+      deleteSong(albumId, songId, songTitle);
+    });
+
+    formSpot.querySelector('.confirmNo').addEventListener('click', () => {
+      formSpot.classList.add('hidden');
+      formSpot.innerHTML = '';
+      song.classList.remove('hidden');
+    });
+  } catch (error) {
+    console.error(error);
+    song.classList.remove('hidden');
+    alert('Error loading delete confirmation. Please try again.');
+  } finally {
+    spinner.classList.add('hidden');
+  }
+}
+
+//delete function
+async function deleteSong(albumId, songId, songTitle) {
+  try {
+    const response = await fetch(`/detail/${albumId}/songs/${songId}/delete`, {
+      method: 'DELETE'
+    });
+     if (!response.ok) {
+      alert('Error deleting song. Please try again.');
+      return;
+     }
+
+     document.getElementById(songTitle).remove();
+  } catch (error) {
+    console.error(error);
+    alert('Error deleting song. Please try again.');
+  }
 }

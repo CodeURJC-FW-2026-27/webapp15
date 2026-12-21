@@ -63,12 +63,10 @@
                                         <button type="submit" class="btn btn-primary" onclick= "loadEditForm(`{{_id}}`, `{{title}}`)">
                                             Edit
                                         </button>         
-                                        <!-- button to delete -->     
-                                        <form method="GET" action="/detail/{{album._id}}/songs/{{_id}}/delete/confirm" style="display:inline;">                  
-                                            <button type="submit" class="btn btn-primary">
-                                                <a>Delete</a>
-                                            </button>
-                                        </form>
+                                        <!-- button to delete -->                   
+                                        <button type="button" class="btn btn-primary" onclick = "loadDeleteConfirm(`{{_id}}`, `{{title}}`)">
+                                            <a>Delete</a>
+                                        </button>
                                     </li>
                                     
                                 </div>
