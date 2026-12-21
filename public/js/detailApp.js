@@ -178,3 +178,49 @@ async function deleteSong(albumId, songId, songTitle) {
     alert('Error deleting song. Please try again.');
   }
 }
+
+// DELETE ALBUM ------------------------------------------------------------------
+
+// Shows the confirmation dialog
+function loadDeleteConfirmAlbum(albumId) {
+  const modalElement = document.getElementById('deleteAlbumModal');
+
+  document.getElementById('confirmDeleteAlbum').onclick = () => {
+    bootstrap.Modal.getInstance(modalElement).hide();
+    deleteAlbum(albumId);
+  };
+
+  bootstrap.Modal.getOrCreateInstance(modalElement).show();
+}
+
+// Deletes the album with AJAX
+async function deleteAlbum(albumId) {
+  const spinner = document.getElementById('deleteAlbumSpinner');
+  spinner.classList.remove('d-none');
+
+  try {
+    const response = await fetch(`/delete/${albumId}`, { method: 'DELETE' });
+    const result = await response.json();
+
+    if (result.ok) {
+      window.location = '/home';
+      return;
+    }
+    showAlbumError(result.message);
+  } catch (error) {
+    console.error(error);
+    showAlbumError('Could not connect with the server, please try again');
+  } finally {
+    spinner.classList.add('d-none');
+  }
+}
+
+// Shows the error in the shared error dialog
+function showAlbumError(message) {
+  const list = document.getElementById('errorModalList');
+  list.innerHTML = '';
+  const item = document.createElement('li');
+  item.textContent = message;
+  list.appendChild(item);
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('errorModal')).show();
+} 

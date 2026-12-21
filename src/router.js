@@ -301,6 +301,35 @@ const upload = multer({ storage });
 //------------------------------------------------------------------------------------------------------------------
 
 
+// DELETE ALBUM ------------------------------------------------------------------------------------------------------
+  router.delete('/delete/:id', async (req, res) => {
+    try {
+      if (!ObjectId.isValid(req.params.id)) {
+        return res.status(404).json({ ok: false, message: 'Album not found' });
+      }
+
+      const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
+      if (!album) {
+        return res.status(404).json({ ok: false, message: 'Album not found' });
+      }
+
+      await albumVault.deleteOne({ _id: album._id });
+      await songVault.deleteMany({ album: album.name });
+
+      if (album.cover) {
+        fs.unlink(path.join('uploads', album.cover), () => {});
+      }
+
+      albumsDocumentCount = await albumVault.countDocuments();
+
+      res.json({ ok: true });
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ ok: false, message: 'Error deleting album' });
+    }
+  });
+//------------------------------------------------------------------------------------------------------------------
+
 
 // DETAIL PAGE ------------------------------------------------------------------------------------------------------
   router.get('/detail/:id', async (req,res) => {
