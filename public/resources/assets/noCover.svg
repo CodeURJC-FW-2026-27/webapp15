@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <!-- Placeholder shown when an album has no cover -->
+  <rect width="600" height="600" fill="#2b2b2b"/>
+  <rect x="12" y="12" width="576" height="576" fill="none" stroke="#5c0a0a" stroke-width="8" stroke-dasharray="24 14"/>
+  <g fill="#8a8a8a">
+    <ellipse cx="236" cy="372" rx="52" ry="40" transform="rotate(-20 236 372)"/>
+    <ellipse cx="384" cy="340" rx="52" ry="40" transform="rotate(-20 384 340)"/>
+    <rect x="270" y="170" width="16" height="200"/>
+    <rect x="418" y="138" width="16" height="200"/>
+    <polygon points="270,170 434,138 434,184 270,216"/>
+  </g>
+  <text x="300" y="490" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#bdbdbd">NO COVER</text>
+</svg>

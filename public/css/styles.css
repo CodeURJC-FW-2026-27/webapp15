@@ -11708,3 +11708,29 @@ html {
 .copyright {
   background-color: #171717;
 }
+
+
+
+/* ALBUM FORM: COVER DROP ZONE AND PREVIEW */
+.dropZone {
+  border: 2px dashed rgba(255, 255, 255, 0.6);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+.dropZoneActive {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: #ffffff;
+}
+.coverPreview {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+.coverPreview img {
+  display: block;
+  max-height: 200px;
+  max-width: 100%;
+  margin: 0 auto 0.5rem;
+  border-radius: 0.5rem;
+} 

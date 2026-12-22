@@ -23,7 +23,7 @@
                      <!--album cover-->
                     <div class="col-md-12 col-lg-8 mb-5">
                         <div class="portfolio-item albumcoverGrid" style="max-width:60%">
-                            <img class="img-fluid" src="/uploads/{{album.cover}}" />
+                            <img class="img-fluid" src="{{#album.cover}}/uploads/{{album.cover}}{{/album.cover}}{{^album.cover}}/resources/assets/noCover.svg{{/album.cover}}" />
                         </div>
                     </div>
 
@@ -147,6 +147,26 @@
             </div>
         </section>
 
+    <!-- Dialog to confirm the album deletion -->
+        <div class="modal fade" id="deleteAlbumModal" tabindex="-1" aria-labelledby="deleteAlbumTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-white" id="deleteAlbumTitle">Delete album</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-white">
+                        Are you sure you want to delete "{{album.name}}" and all its songs?
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" id="confirmDeleteAlbum" class="btn btn-primary">Yes, delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+{{>errorModal}}
         <!-- Diálogo de errores -->
         <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
             <div class="modal-dialog">
