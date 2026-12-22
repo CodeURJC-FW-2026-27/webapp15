@@ -284,7 +284,8 @@ The data's categorization will be primarily organised as follows:
 ()
 
 ### Eric Vela Pérez
-  * **Description:** To finish the project, I ended my work on the homepage by adding the infine scroll with AJAX both when loading new albums on the landing page and when the search query returned more albums than the screen could show. I've also made the edit form appear dynamically when editing a song in the specific position the song is in. To sum it all up, I've also created the custom loading spinner (a scratched record) and implemented it correctly everytime the app waits for a server response, serving as a visual cue that the app is in fact loading the requested content.
+  * **Description:** To finish the project, I ended my work on the homepage by adding the infine scroll with AJAX both when loading new albums on the landing page and when the search query returned more albums than the screen could show. I've also made the edit form appear dynamically when editing a song in the specific position the song is in. To sum it all up, I've also created the custom loading spinner
+<img src="./public/resources/assets/spinner.gif" width="20" height="20"> (a scratched record) and implemented it correctly everytime the app waits for a server response, serving as a visual cue that the app is in fact loading the requested content.
 
   * **5 most important Commits:**
       * [Added firs version of infinite scroll to homepage with ajax](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/97bf4bc01ceb8c55cada983e835fa7d12b61a9b4)
@@ -331,5 +332,3 @@ The data's categorization will be primarily organised as follows:
     *  [router.js](router.js)
     *  [app.js](app.js)
     *  [detail page](detail.html)
-
-![Loading Spinner](./public/resources/assets/spinner.gif)
