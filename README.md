@@ -287,17 +287,17 @@ The data's categorization will be primarily organised as follows:
   * **Description:** To finish the project, I ended my work on the homepage by adding the infine scroll with AJAX both when loading new albums on the landing page and when the search query returned more albums than the screen could show. I've also made the edit form appear dynamically when editing a song in the specific position the song is in. To sum it all up, I've also created the custom loading spinner (a scratched record) and implemented it correctly everytime the app waits for a server response, serving as a visual cue that the app is in fact loading the requested content.
 
   * **5 most important Commits:**
-      * [Changed Header and Footer to be generated with mustache partials](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/9772786b1d80d86542fe98da3071be61e81b33f5)
-      * [Added functional pagination to home page](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/9f26440c6644c03d920b907c1dcd4d4ee29a6661)
-      * [Made connection, database, collection and documents be created if not found with mongoDB, and made initial database images be copied to uploads if not found](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/dd7488721ca6251f178e18311b8c7dd33f4474a0)
-      * [Added search by title and filter by genre](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/8730a0190abc5cce6086509b1e4a67276c68a818)
-      * [Added error tenplate page to views](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/001a3fa930cac86c7b57cec3ee1aa3e62b4b5785)
+      * [Added firs version of infinite scroll to homepage with ajax](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/97bf4bc01ceb8c55cada983e835fa7d12b61a9b4)
+      * [Finished Infite Scroll on home page by adding spinner](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/c28a385124a955ea7c9607ad704b73f8171f70ee)
+      * [Added ajax infinte scroll also when filtering genre](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/c2fe9de42af3572459d8607b0742a3df37c0194d)
+      * [Added dynamic Song Edit Form on song spot with ajax](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/1774ac5ffafad8281c0dc8d9016c07eb7c391f15)
+      * [Added remaining spinners when saving changes and confirming song edit](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/6bbf8ef09c288fc41a511659d8b064eabf3ca0f0)
   * **Files I worked on:**
-      *  [app.js](src/app.js)
+      *  [homeApp.js](public/js/homeApp.js)
+      *  [detailApp.js](public/js/detailApp.js)
       *  [router.js](src/router.js)
-      *  [albumHandler.js](src/albumHandler.js)
       *  [home.html](views/home.html)
-      *  [header.html](views/header.html)
+      *  [editSong.html](views/editSong.html)
 
 ### Sofía Gómez García
   * **Description:** 
