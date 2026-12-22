@@ -37,6 +37,8 @@ async function processNewSong(event) {
   })
 
    if (!response.ok) {
+    addForm.classList.remove('hidden');
+    spinner.classList.add('hidden');
     showErrorDialog(await readErrorMessage(response, 'Song with same title already exists'));
     return;
   }
