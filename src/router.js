@@ -367,7 +367,7 @@ const upload = multer({ storage });
     if (excludeId) filter._id = {$ne: new ObjectId(excludeId)};
 
     const existing = await songVault.findOne(filter);
-    if (existing) return 'Already exists that song';
+    if (existing) return 'That song already exists';
 
     return null
   }
