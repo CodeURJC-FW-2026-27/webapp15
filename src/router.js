@@ -185,7 +185,7 @@ const upload = multer({ storage });
     return renderError(res, 404, 'Album not found', '/home/1');
   }
 
-  function renderAlbumForm(res, { albumId = null, errors = {}, values = {} }) {
+   function renderAlbumForm(res, { albumId = null, values = {} }) {
     const isEdit = albumId !== null;
     res.render('new_element', {
       isEdit,
@@ -193,7 +193,6 @@ const upload = multer({ storage });
       formTitle: isEdit ? 'Edit Album' : 'New Album',
       action: isEdit ? `/edit/${albumId}` : '/new_element',
       cancelUrl: isEdit ? `/detail/${albumId}` : '/home',
-      errors,
       values,
       genreOptions: utils.GENRES.map(g => ({ ...g, selected: g.value === values.genre }))
     });
