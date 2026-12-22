@@ -100,6 +100,9 @@ async function previewEdit(event, albumId, songId, songSlot) {
 
   console.log('5. sending fetch')
 
+  const spinner = document.getElementById('spinnerEditForm' + songId);
+
+  spinner.classList.remove('hidden');
   const response = await fetch(`/detail/${albumId}/songs/${songId}/edit/preview`, {
     method: 'POST',
     body: new URLSearchParams(new FormData(form)),
@@ -117,6 +120,8 @@ async function previewEdit(event, albumId, songId, songSlot) {
     form.after(preview);
   }
   preview.innerHTML = await response.text();
+  
+  spinner.classList.add('hidden');
 
   preview.querySelector('.confirmEditForm').addEventListener('submit', (e) => {
     saveEdit(e, albumId, songId, songSlot);
@@ -300,6 +305,9 @@ async function readErrorMessage(response, fallback = 'Error') {
 async function saveEdit(event, albumId, songId, songSlot) {
   event.preventDefault();
 
+  const spinner = document.getElementById('spinnerConfirmEdit' + songId);
+
+  spinner.classList.remove('hidden');  
   const response = await fetch(`/detail/${albumId}/songs/${songId}`, {
     method: 'PUT',
     body: new URLSearchParams(new FormData(event.target)),
@@ -312,6 +320,7 @@ async function saveEdit(event, albumId, songId, songSlot) {
 
   const updated = await response.json();
   songSlot.replaceWith(buildSongItem(updated));
+  spinner.classList.add('hidden');
 }
 
 //crear la cancion
