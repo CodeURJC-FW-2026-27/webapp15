@@ -26,7 +26,7 @@
                           <input type="text" id="inputName" class="form-control" name="name"
                            value="{{values.name}}" required pattern="[A-ZÁÉÍÓÚÑ].*" 
                            title="The name must start with a capital letter" placeholder="Album Name"
-                           oninput="checkAlbumName()">
+                           oninput="checkAlbumName()" style="width:100%">
                           <div id="inputNameError" class="invalid-feedback"></div>
                          </div>
                          
@@ -34,13 +34,13 @@
                           <label for="inputAuthor" class="form-label text-white">Author</label>
                           <input type="text" id="inputAuthor" class="form-control" name="author"
                           value="{{values.author}}" required maxlength="100" placeholder="Author"
-                          oninput="validateField(this)">
+                          oninput="validateField(this)" style="width:100%">
                           <div id="inputAuthorError" class="invalid-feedback"></div>
                          </div>
 
                         <div class="field col-lg-6 col-md-10 ">
                          <label for="inputGenre" class="form-label text-white">Genre</label>
-                         <select id="inputGenre" name="genre" class="form-control" required onchange="validateField(this)">
+                         <select id="inputGenre" name="genre" class="form-control" required onchange="validateField(this)" style="width:100%">
                          <option value="">Select a genre</option>
                          {{#genreOptions}}
                          <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
@@ -56,7 +56,7 @@
                               ondragover="highlightDropZone(event)" ondragleave="unhighlightDropZone()" ondrop="dropCover(event)">
                             <p class="mb-2 text-white"><i class="bi bi-cloud-arrow-up"></i> Drag an image here or select it</p>
                             <input type="file" id="inputAlbumCover" class="form-control" name="cover"
-                              accept="image/*" {{^isEdit}}required{{/isEdit}} onchange="selectCover()">
+                              accept="image/*" {{^isEdit}}required{{/isEdit}} onchange="selectCover()" style="width:100%">
                             <div id="inputAlbumCoverError" class="invalid-feedback"></div>
                          </div>
 
@@ -78,7 +78,7 @@
                         pattern="https://www\.youtube\.com/embed/[A-Za-z0-9_\-]{11}"
                         title="The link must have the format https://www.youtube.com/embed/XXXXXXXXXXX"
                         placeholder="Lead Single (Youtube Video Link)"
-                        oninput="validateField(this)">
+                        oninput="validateField(this)" style="width:100%">
                       <div id="inputLeadSingleError" class="invalid-feedback"></div>
                      </div>
 
@@ -87,7 +87,7 @@
                          <label for="inputDate" class="form-label text-white">Publication Date</label>
                          <input type="date" id="inputDate" class="form-control" name="releaseDate"
                            value="{{values.releaseDate}}" required min="1900-01-01"
-                           onchange="validateField(this)">
+                           onchange="validateField(this)" style="width:100%">
                          <div id="inputDateError" class="invalid-feedback"></div>
                      </div>
 
@@ -95,7 +95,7 @@
                        <label for="inputDescription" class="form-label text-white">Description</label>
                        <textarea id="inputDescription" rows="3" class="form-control" name="description"
                         required minlength="50" maxlength="500"
-                        placeholder="Description" oninput="validateField(this)">{{values.description}}</textarea>
+                        placeholder="Description" oninput="validateField(this)" style="width:100%">{{values.description}}</textarea>
                        <div id="inputDescriptionError" class="invalid-feedback"></div>
                     </div>
 

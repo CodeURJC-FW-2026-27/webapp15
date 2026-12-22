@@ -598,32 +598,99 @@ const upload = multer({ storage });
   });
 
 
-  router.post('/detail/:id/songs/:songId/edit', async (req, res) => {
-      const editUrl = `/detail/${req.params.id}/songs/${req.params.songId}/edit`;
+router.post('/detail/:id/songs/:songId/edit/preview', async (req, res) => {
+  try {
+    if (!ObjectId.isValid(req.params.id) || !ObjectId.isValid(req.params.songId)) {
+      return res.status(400).json({ ok: false, message: 'Not valid Id' });
+    }
 
-      if (!ObjectId.isValid(req.params.id) || !ObjectId.isValid(req.params.songId)) {
-          return renderError(res, 404, 'Song not found', `/detail/${req.params.id}`);
+    const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
+    if (!album) {
+      return res.status(404).json({ ok: false, message: 'Album not found' });
+    }
+
+    const old = await songVault.findOne({
+      _id: new ObjectId(req.params.songId),
+      album: album.name
+    });
+    if (!old) {
+      return res.status(404).json({ ok: false, message: 'Song not found' });
+    }
+
+    const { error, data } = validateSong(req.body);
+    if (error) {
+      return res.status(400).json({ ok: false, message: error });
+    }
+
+    const titleError = await validateSongTitle(songVault, album.name, req.body.title, req.params.songId);
+    if (titleError) {
+      return res.status(400).json({ ok: false, message: titleError });
+    }
+
+    const updated = {
+      title: data.title.trim(),
+      bpm: parseInt(data.bpm),
+      runtime: req.body.runtime.trim()
+    };
+
+    res.render('confirmeditSong', {
+      old,
+      new: updated,
+      albumId: req.params.id,
+      songId: req.params.songId,
+      layout: false
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ ok: false, mensaje: 'Error' });
+  }
+});
+
+router.put('/detail/:id/songs/:songId', async (req, res) => {
+  try {
+    if (!ObjectId.isValid(req.params.id) || !ObjectId.isValid(req.params.songId)) {
+      return res.status(400).json({ ok: false, message: 'Not valid Id' });
+    }
+
+    const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
+    if (!album) {
+      return res.status(404).json({ ok: false, message: 'Album not found' });
+    }
+
+    const { error, data } = validateSong(req.body);
+    if (error) {
+      return res.status(400).json({ ok: false, message: error });
+    }
+
+    const titleError = await validateSongTitle(songVault, album.name, req.body.title, req.params.songId);
+    if (titleError) {
+      return res.status(400).json({ ok: false, message: 'Song with that name already exists' });
+    }
+
+    const songId = new ObjectId(req.params.songId);
+
+    const result = await songVault.updateOne(
+      { _id: songId, album: album.name },
+      {
+        $set: {
+          title: data.title.trim(),
+          bpm: parseInt(data.bpm),
+          runtime: req.body.runtime.trim()
+        }
       }
+    );
 
-      const album = await albumVault.findOne({ _id: new ObjectId(req.params.id) });
-      if (!album) {
-          return renderError(res, 404, 'Song not found', '/home/1');
-          }
+    if (result.matchedCount === 0) {
+      return res.status(404).json({ ok: false, message: 'Song not found' });
+    }
 
-      const { error, data } = validateSong(req.body);
-      if (error) {
-          return renderError(res, 400, error, editUrl);
-      }
-
-      const songId = new ObjectId(req.params.songId);
-
-      await songVault.updateOne(
-          { _id: songId, album: album.name },
-          { $set: data }
-      );
-
-      res.redirect(`/detail/${req.params.id}`);
-  });
+    const updated = await songVault.findOne({ _id: songId });
+    res.json(updated);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ ok: false, message: 'Saving error' });
+  }
+});
 //------------------------------------------------------------------------------------------------------------------
 
 

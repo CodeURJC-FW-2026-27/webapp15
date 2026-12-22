@@ -121,14 +121,15 @@
 
                     <!-- add song form -->
                     <div class="col-md-12 col-lg-12" style="padding-left:5%">
-                        <form onsubmit="processNewSong(event)" method="POST" class="songForm">
+                        <form onsubmit="processNewSong(event)" method="POST" class="songForm" novalidate>
                             <label for="Sname" class="songformd">Song name:</label><br>
-                            <input type="text" id="Sname" name="title" placeholder="Title" maxlength="60" required><br>
-                            <div id="titleMessage" class="invalid-feedback"></div>
+                            <input type="text" id="Sname" name="title" class="form-control" placeholder="Title" maxlength="60" required oninput="validateField(this)"><br>
+                            <div id="SnameError" class="invalid-feedback"></div>
 
                             <label for="Sruntime" class="songformd">Song runtime:</label><br>
-                            <input type="text" id="Sruntime" name="runtime" placeholder="Duration (e.g., 3:45)" pattern="[0-9]{1,2}:[0-5][0-9]" title="incorrect format. pattern is m:ss, e.g., 3:45" maxlength="5" required><br>
-                            
+                            <input type="text" id="Sruntime" name="runtime" class="form-control" placeholder="Duration (e.g., 3:45)" pattern="[0-9]{1,2}:[0-5][0-9]" title="incorrect format. pattern is m:ss, e.g., 3:45" maxlength="5" required oninput="validateField(this)"><br>
+                            <div id="SruntimeError" class="invalid-feedback"></div>
+
                             <label for="Sbpm" class="songformd">Song BPM: <output id="bpmValue">120</output></label><br>
                             <input type="range" id="Sbpm" name="bpm" min="40" max="240" value="120" step="1" oninput="document.getElementById('bpmValue').textContent=this.value"><br>
                             
@@ -146,6 +147,22 @@
             </div>
         </section>
 
+        <!-- Diálogo de errores -->
+        <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="errorModalLabel">Error</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="modal-body" id="errorModalBody"></div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
         <script src="/js/detailApp.js"></script> 
 
 {{>footer}}
