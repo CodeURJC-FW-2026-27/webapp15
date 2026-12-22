@@ -37,7 +37,7 @@ async function processNewSong(event) {
   })
 
    if (!response.ok) {
-    showErrorDialog(await readErrorMessage(response, 'Song with same title already exists'));
+    showErrorDialog(await readErrorMessage(response, 'Couldnt save song'));
     return;
   }
   const newSongData = await response.json();
@@ -109,7 +109,7 @@ async function previewEdit(event, albumId, songId, songSlot) {
   });
 
   if (!response.ok) {
-    alert(await readErrorMessage(response, 'Couldnt generate preview'));
+    showErrorDialog(await readErrorMessage(response, 'Couldnt generate preview'));
     return;
   }
 
@@ -314,7 +314,7 @@ async function saveEdit(event, albumId, songId, songSlot) {
   });
 
   if (!response.ok) {
-    alert(await readErrorMessage(response, 'couldnt save edit'));
+    showErrorDialog(await readErrorMessage(response, 'couldnt save edit'));
     return;
   }
 
@@ -368,7 +368,7 @@ function buildSongItem(song) {
 //mostrar errores
 function showErrorDialog(messages) {
   const list = Array.isArray(messages) ? messages : [messages];
-  const body = document.getElementById('errorModalBody');
+  const body = document.getElementById('errorModalList');
   body.innerHTML = '';
 
   const ul = document.createElement('ul');

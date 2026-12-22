@@ -2,23 +2,23 @@
   <!-- CAMBIO: sin action/method, con novalidate -->
   <form class="editSongForm" data-song-id="{{songId}}" style="margin-top: 5%" novalidate>
 
-    <div class="col-md-12 col-lg-12 mb-12">
-      <label for="Sname-{{songId}}" class="songformd">Song name:</label>
-      <!-- CAMBIO: id, class, maxlength 60 y oninput -->
-      <input
-        type="text"
-        id="Sname-{{songId}}"
-        name="title"
-        class="form-control"
-        value="{{title}}"
-        maxlength="60"
-        style="margin-bottom: 1%; font-size: 70%"
-        required
-        oninput="validateField(this)"
-      />
-      <!-- CAMBIO: div de error con id = id del input + Error -->
-      <div id="Sname-{{songId}}Error" class="invalid-feedback"></div>
-    </div>
+      <div class="col-md-12 col-lg-12 mb-12">
+        <label for="Sname-{{songId}}" class="songformd">Song name:</label>
+        <!-- CAMBIO: id, class, maxlength 60 y oninput -->
+        <input
+          type="text"
+          id="Sname-{{songId}}"
+          name="title"
+          class="form-control"
+          value="{{title}}"
+          maxlength="100"
+          style="margin-bottom: 1%; font-size: 70%"
+          required
+          oninput="validateField(this)"
+        />
+        <!-- CAMBIO: div de error con id = id del input + Error -->
+        <div id="Sname-{{songId}}Error" class="invalid-feedback"></div>
+      </div>
 
     <div class="col-md-12 col-lg-12 mb-12">
       <label for="Sbpm-{{songId}}" class="songformd">BPM:
