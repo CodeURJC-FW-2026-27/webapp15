@@ -15,31 +15,36 @@ songVault.addEventListener('submit', (e) => {
 
 //form to add new song to album
 async function processNewSong(event) {
-    event.preventDefault(); 
+  event.preventDefault(); 
 
-    //const spinner = document.getElementById(`spinnerContainer${event}`);
-    //spinner.classList.remove('hidden');
+  const spinner = document.getElementById(`spinnerAddForm`);
+  const addForm = document.getElementById('addSongForm');
 
-    const errors = getFormErrors(event.target);
-    if (errors.length) {
-      showErrorDialog(errors);
-      return;
-    }
 
-    const formData = new FormData(event.target);
-    const response = await fetch(`/processNewSong/${id}`, {
-      method: "POST",
-      body: new URLSearchParams(formData),
-   })
+  const errors = getFormErrors(event.target);
+  if (errors.length) {
+    showErrorDialog(errors);
+    return;
+  }
+
+  addForm.classList.add('hidden');
+  spinner.classList.remove('hidden');
+
+  const formData = new FormData(event.target);
+  const response = await fetch(`/processNewSong/${id}`, {
+    method: "POST",
+    body: new URLSearchParams(formData),
+  })
 
    if (!response.ok) {
     showErrorDialog(await readErrorMessage(response, 'Couldnt save song'));
     return;
   }
-   const newSongData = await response.json();
-songVault.appendChild(buildSongItem(newSongData));
+  const newSongData = await response.json();
+  songVault.appendChild(buildSongItem(newSongData));
 
-//spinner.classList.add('hidden');
+  addForm.classList.remove('hidden');
+  spinner.classList.add('hidden');
 
 event.target.reset();
 }
@@ -95,6 +100,9 @@ async function previewEdit(event, albumId, songId, songSlot) {
 
   console.log('5. sending fetch')
 
+  const spinner = document.getElementById('spinnerEditForm' + songId);
+
+  spinner.classList.remove('hidden');
   const response = await fetch(`/detail/${albumId}/songs/${songId}/edit/preview`, {
     method: 'POST',
     body: new URLSearchParams(new FormData(form)),
@@ -112,6 +120,8 @@ async function previewEdit(event, albumId, songId, songSlot) {
     form.after(preview);
   }
   preview.innerHTML = await response.text();
+  
+  spinner.classList.add('hidden');
 
   preview.querySelector('.confirmEditForm').addEventListener('submit', (e) => {
     saveEdit(e, albumId, songId, songSlot);
@@ -122,7 +132,7 @@ async function previewEdit(event, albumId, songId, songSlot) {
   preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
-//deleet song from album
+//delete song from album
 //confirm
 async function loadDeleteConfirm(songId, songTitle){
   const spinner = document.getElementById(`spinnerContainer${songTitle}`);
@@ -295,6 +305,9 @@ async function readErrorMessage(response, fallback = 'Error') {
 async function saveEdit(event, albumId, songId, songSlot) {
   event.preventDefault();
 
+  const spinner = document.getElementById('spinnerConfirmEdit' + songId);
+
+  spinner.classList.remove('hidden');  
   const response = await fetch(`/detail/${albumId}/songs/${songId}`, {
     method: 'PUT',
     body: new URLSearchParams(new FormData(event.target)),
@@ -307,15 +320,16 @@ async function saveEdit(event, albumId, songId, songSlot) {
 
   const updated = await response.json();
   songSlot.replaceWith(buildSongItem(updated));
+  spinner.classList.add('hidden');
 }
 
 //crear la cancion
 function buildSongItem(song) {
-  const li = document.createElement('li');
-  li.id = song.title;
+  const div = document.createElement('div');
+  div.id = song.title;
 
-  const songDiv = document.createElement('div');
-  songDiv.classList.add('song');
+  const songli = document.createElement('li');
+  songli.classList.add('song');
 
   const title = document.createElement('span');
   title.textContent = song.title;
@@ -334,7 +348,7 @@ function buildSongItem(song) {
   deleteButton.classList.add('btn', 'btn-primary');
   deleteButton.addEventListener('click', () => loadDeleteConfirm(song._id, song.title));
 
-  songDiv.append(title, document.createElement('br'), info, document.createElement('br'),
+  songli.append(title, document.createElement('br'), info, document.createElement('br'),
                  editButton, ' ', deleteButton);
 
   const formSpot = document.createElement('div');
@@ -343,10 +357,12 @@ function buildSongItem(song) {
   const spinner = document.createElement('div');
   spinner.id = `spinnerContainer${song.title}`;
   spinner.classList.add('hidden');
-  spinner.innerHTML = '<div class="spinner-border" role="status"></div>';
+  spinner.style.textAlign = 'center';
+  spinner.style.margin = '3% 0 3% -75%';
+  spinner.innerHTML = '<img id="spinner" src="/resources/assets/spinner.gif" alt="Loading...">';
 
-  li.append(songDiv, formSpot, spinner);
-  return li;
+  div.append(formSpot, spinner, songli, );
+  return div;
 }
 
 //mostrar errores

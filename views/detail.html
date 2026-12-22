@@ -121,7 +121,7 @@
 
                     <!-- add song form -->
                     <div class="col-md-12 col-lg-12" style="padding-left:5%">
-                        <form onsubmit="processNewSong(event)" method="POST" class="songForm" novalidate>
+                        <form id="addSongForm" onsubmit="processNewSong(event)" method="POST" class="songForm" novalidate>
                             <label for="Sname" class="songformd">Song name:</label><br>
                             <input type="text" id="Sname" name="title" class="form-control" placeholder="Title" maxlength="60" required oninput="validateField(this)"><br>
                             <div id="SnameError" class="invalid-feedback"></div>
@@ -141,6 +141,11 @@
                             
                             </div>
                         </form>
+
+                        <div id="spinnerAddForm" class="hidden" style="text-align: center; margin: 3% 0 3% -75%">
+                            <img id="spinner" src="/resources/assets/spinner.gif" alt="Loading...">
+                        </div>
+
                     </div>
 
                 </div>

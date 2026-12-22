@@ -1,7 +1,6 @@
 <div class="container">
-  <div>
-    <!-- CAMBIO: sin action/method, con novalidate -->
-    <form class="editSongForm" data-song-id="{{songId}}" style="margin-top: 5%" novalidate>
+  <!-- CAMBIO: sin action/method, con novalidate -->
+  <form class="editSongForm" data-song-id="{{songId}}" style="margin-top: 5%" novalidate>
 
       <div class="col-md-12 col-lg-12 mb-12">
         <label for="Sname-{{songId}}" class="songformd">Song name:</label>
@@ -21,44 +20,48 @@
         <div id="Sname-{{songId}}Error" class="invalid-feedback"></div>
       </div>
 
-      <div class="col-md-12 col-lg-12 mb-12">
-        <label for="Sbpm-{{songId}}" class="songformd">BPM:
-          <!-- CAMBIO: sin id, para no duplicar bpmValue -->
-          <output>{{bpm}}</output>
-        </label><br />
-        <input
-          type="range"
-          id="Sbpm-{{songId}}"
-          name="bpm"
-          min="40"
-          max="240"
-          value="{{bpm}}"
-          step="1"
-          oninput="this.form.querySelector('output').textContent = this.value"
-        />
-        <div id="Sbpm-{{songId}}Error" class="invalid-feedback"></div>
-      </div>
+    <div class="col-md-12 col-lg-12 mb-12">
+      <label for="Sbpm-{{songId}}" class="songformd">BPM:
+        <!-- CAMBIO: sin id, para no duplicar bpmValue -->
+        <output>{{bpm}}</output>
+      </label><br />
+      <input
+        type="range"
+        id="Sbpm-{{songId}}"
+        name="bpm"
+        min="40"
+        max="240"
+        value="{{bpm}}"
+        step="1"
+        oninput="this.form.querySelector('output').textContent = this.value"
+      />
+      <div id="Sbpm-{{songId}}Error" class="invalid-feedback"></div>
+    </div>
 
-      <div class="col-md-12 col-lg-12 mb-12">
-        <label for="Sruntime-{{songId}}" class="songformd" style="margin-top: 1%">Song runtime:</label>
-        <input
-          type="text"
-          id="Sruntime-{{songId}}"
-          name="runtime"
-          class="form-control"
-          value="{{runtime}}"
-          pattern="[0-9]{1,2}:[0-5][0-9]"
-          title="Formato m:ss, por ejemplo 5:34"
-          maxlength="5"
-          style="margin-top: 1%; margin-bottom: 1%; font-size: 70%"
-          required
-          oninput="validateField(this)"
-        />
-        <div id="Sruntime-{{songId}}Error" class="invalid-feedback"></div>
-      </div>
+    <div class="col-md-12 col-lg-12 mb-12">
+      <label for="Sruntime-{{songId}}" class="songformd" style="margin-top: 1%">Song runtime:</label>
+      <input
+        type="text"
+        id="Sruntime-{{songId}}"
+        name="runtime"
+        class="form-control"
+        value="{{runtime}}"
+        pattern="[0-9]{1,2}:[0-5][0-9]"
+        title="Formato m:ss, por ejemplo 5:34"
+        maxlength="5"
+        style="margin-top: 1%; margin-bottom: 1%; font-size: 70%"
+        required
+        oninput="validateField(this)"
+      />
+      <div id="Sruntime-{{songId}}Error" class="invalid-feedback"></div>
+    </div>
 
-      <button type="submit" class="btn btn-primary">Save changes</button>
-    </form>
-    <button class="btn btn-primary cancelEdit" onclick="hideEditForm(`{{title}}`)">Cancel</button>
+    <button type="submit" class="btn btn-primary">Save changes</button>
+  </form>
+  <button class="btn btn-primary cancelEdit" onclick="hideEditForm(`{{title}}`)">Cancel</button>
+
+  <div id="spinnerEditForm{{songId}}" class="hidden" style="text-align: center; margin: 3% 0 3% -75%">
+    <img id="spinner" src="/resources/assets/spinner.gif" alt="Loading...">
   </div>
+
 </div>

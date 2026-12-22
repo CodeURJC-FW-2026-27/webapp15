@@ -354,9 +354,11 @@ const upload = multer({ storage });
       songs 
     });
   });
+//------------------------------------------------------------------------------------------------------------------
   
-  // **********************************************VALIDATIONS****************************
-    async function validateSongTitle(songVault, albumName, title, excludeId = null){
+
+// VALIDATIONS --------------------------------------------------------------------------------
+  async function validateSongTitle(songVault, albumName, title, excludeId = null){
     const clean = (title ?? '').trim();
 
     if (clean === '') return 'Title is required';
@@ -387,10 +389,10 @@ const upload = multer({ storage });
 
     res.json({ valid: error === null, message: error ?? '' });
   });
+// ---------------------------------------------------------------------------------------------------
 
-  // *********************************************END VALIDATIONS********************************************
 
-  //Add Song
+// ADD SONG ------------------------------------------------------------------------------------------
   router.post('/processNewSong/:id', async (req, res) => {
     try{
       if (!ObjectId.isValid(req.params.id)) {
@@ -427,8 +429,10 @@ const upload = multer({ storage });
       res.status(500).json({ ok: false, message: 'Error'})
     }
   });
-  
+// ---------------------------------------------------------------------------------------------------
 
+
+// DELETE SONG ------------------------------------------------------------------------------------------
   router.get('/detail/:id/songs/:songId/delete-fragment', async (req, res) =>{
     try{
     if (!ObjectId.isValid(req.params.id) || !ObjectId.isValid(req.params.songId)) {
