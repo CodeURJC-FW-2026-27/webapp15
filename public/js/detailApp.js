@@ -43,14 +43,7 @@ songVault.appendChild(buildSongItem(newSongData));
 
 event.target.reset();
 }
-//**********************************************************************************************************
-/* <button type="button" class="btn btn-primary" onclick = "loadDeleteConfirmFragment(`{{_id}}`, `{{title}}`)">
-                                            <a>Delete</a>
-                                        </button>*/
 
-/* <button type="submit" class="btn btn-primary" onclick= "loadEditForm(`{{_id}}`, `{{title}}`)">
-                                            Edit
-                                        </button>   */
 
 //edit song hide and show
 async function loadEditForm (songId, songTitle) {  
@@ -112,7 +105,6 @@ async function previewEdit(event, albumId, songId, songSlot) {
     return;
   }
 
-  // Contenedor justo debajo del formulario (se reutiliza si ya existe)
   let preview = form.parentElement.querySelector('.editPreview');
   if (!preview) {
     preview = document.createElement('div');
@@ -121,12 +113,10 @@ async function previewEdit(event, albumId, songId, songSlot) {
   }
   preview.innerHTML = await response.text();
 
-  // Confirmar: reutiliza saveEdit, que hace el PUT con los campos ocultos
   preview.querySelector('.confirmEditForm').addEventListener('submit', (e) => {
     saveEdit(e, albumId, songId, songSlot);
   });
 
-  // Volver: quita la vista previa y deja el formulario como estaba
   preview.querySelector('.backToEdit').addEventListener('click', () => preview.remove());
 
   preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
