@@ -61,7 +61,10 @@ const upload = multer({ storage });
     const title = body.title?.trim();
     const runtime = body.runtime?.trim();
     const bpm = parseInt(body.bpm);
-    const number = parseInt(body.number);
+
+    if (!title){
+      return{error:'The title is required'}
+    }
 
     if (!/^[0-9]{1,2}:[0-5][0-9]$/.test(runtime ?? '')) {
       return { error: 'Duration must be in format X:YY with YY being equal or less than 60' };
@@ -70,7 +73,7 @@ const upload = multer({ storage });
       return { error: 'BPM must be a number betwen 40 and 240' };
     }
 
-    return { data: { title, runtime, bpm, number } };
+    return { data: { title, runtime, bpm } };
   }
 
   function renderError(res, status, message, backUrl = '/home/1') {
@@ -363,7 +366,7 @@ const upload = multer({ storage });
     if (excludeId) filter._id = {$ne: new ObjectId(excludeId)};
 
     const existing = await songVault.findOne(filter);
-    if (existing) return 'There already exists a song with this title in this album';
+    if (existing) return 'Already exists that song';
 
     return null
   }
@@ -608,7 +611,7 @@ router.put('/detail/:id/songs/:songId', async (req, res) => {
 
     const titleError = await validateSongTitle(songVault, album.name, req.body.title, req.params.songId);
     if (titleError) {
-      return res.status(400).json({ ok: false, message: 'Song with that name already exists' });
+      return res.status(400).json({ ok: false, message: 'Already exists that song' });
     }
 
     const songId = new ObjectId(req.params.songId);
