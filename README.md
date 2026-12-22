@@ -211,3 +211,124 @@ The data's categorization will be primarily organised as follows:
     *  [app.js](app.js)
     *  [detail page](detail.html)
     
+## Práctica 3 
+
+### Execution Instructions
+ 1. **Open terminal in the project root folder**
+ 2. **(If not installed) Install MongoDB Community Server:** Run the following command `winget install -e --id MongoDB.Server --silent --accept-package-agreements --accept-source-agreements`, accept any popup windows that may show and wait for installation to complete
+ 3. **(If not installed) Install Node.js LTS:** Run the following command `winget install -e --id OpenJS.NodeJS.LTS`, accept any popup windows that may show and wait for installation to complete
+ 4. **Close and Reopen the terminal**
+ 5. **Verify installations:** Run the following commands, one after the other `node --version` and `dir "C:\Program Files\MongoDB\Server"`. If any of these fail refer to step 2.
+ 6. **Verify the MongoDB sevice:** Run the following command `sc query MongoDB`. If MongoDB is not running, open CMD as administrator on the same project folder and execute `net start MongoDB`
+ 7. **Install the project Dependencies:** From the project root folder run the following command `npm install`
+ 8. **Start Web App:** Run the folowwing command `npm start`
+ 9. **View Web App:**  Open a new tab on your browser and navigate `http://localhost:3000/`
+
+### File Description
+1. **Server Files**
+   - `src/app.js`: Main entry point of the application. It configures Express, Mustache, static resources, form processing, the `uploads` directory and the application router. It also starts the web server on port 3000.
+   - `src/router.js`: Defines the application routes and contains the main server-side logic. It connects to MongoDB, initializes the database with example data, implements pagination, search and genre filtering, validates forms, processes image uploads with Multer and manages the CRUD operations for albums and songs.
+   - `src/albumHandler.js`: Contains reusable MongoDB operations related to albums, such as retrieving the album list, finding an album by name and filtering albums by genre.
+   - `src/songHandler.js`: Contains reusable MongoDB operations related to songs, such as retrieving the songs associated with an album.
+
+2. **Views**
+   - `views/home.html`: Displays the album grid, search results, genre filters and pagination controls.
+   - `views/detail.html`: Displays all the information about an album, including its cover, attributes, lead single and related songs. It also contains the form used to add a new song.
+   - `views/new_element.html`: Contains the form used to create a new album.
+   - `views/editSong.html`: Contains the form used to edit an existing song and loads its current information.
+   - `views/confirmedit.html`: Displays the original and updated song information before confirming an edit operation.
+   - `views/message.html`: Reusable confirmation page used to display messages after successful operations.
+   - `views/error.html`: Reusable error page. It displays the HTTP status, the corresponding error message and a link that returns the user to the appropriate page.
+   - `views/confirmeditsong.html`: Reusable song-edit confirmation page. It compares the current song data with the proposed changes in a before-and-after table, preserves the validated values in hidden form fields and allows the user either to confirm the update or return to the editing form.
+   - `views/confirmdeletesong.html`: Reusable song-deletion confirmation page. It identifies the selected song and its album, warns that the operation cannot be undone and allows the user either to submit the deletion request or cancel and return to the album detail page.
+ 
+
+3. **Mustache Partials**
+   - `views/header.html`: Mustache partial containing the common document structure, page header and navigation menu.
+   - `views/footer.html`: Mustache partial containing the common footer and the closing elements of the HTML document.
+   - `views/albumDisplay.html`: Mustache fragment that renders album cards for the listing grid, including links to album details, cover images or a default placeholder, album names, authors and genres. It can be reused when additional albums are loaded through AJAX.
+   - `views/deleteConfirmFragment.html`: Small HTML fragment that asks the user to confirm deletion of a specific song and provides confirm and cancel buttons for the inline deletion flow.
+   - `views/errorModal.html`: Reusable Bootstrap modal for displaying errors returned by the server or detected during client-side operations. Its error list is populated dynamically by JavaScript.
+   - `views/message.html`: General-purpose Mustache message page that displays a configurable title, message and navigation links, wrapped in the shared header and footer partials.
+ 
+5. **Public Resources**
+   - `public/css/styles.css`: Contains the common application styles, responsive design rules and custom Bootstrap modifications.
+   - `public/resources/`: Contains the static resources used by the application, such as icons, decorative images and other interface assets.
+
+6. **Initial Database Data**
+   - `public/resources/database_initials/albumVault.json`: Contains the initial album documents inserted into the MongoDB `albumVault` collection when the collection is empty.
+   - `public/resources/database_initials/songVault.json`: Contains the initial song documents inserted into the MongoDB `songVault` collection when the collection is empty.
+   - `public/resources/database_initials/images/`: Contains the initial album cover images. These images are copied to the `uploads` directory when the application starts.
+
+7. **Generated Directories**
+   - `uploads/`: Stores the album cover images uploaded by users and the initial cover images copied when the application starts. This directory is generated automatically and is excluded from the Git repository.
+   - `node_modules/`: Contains the Node.js dependencies installed with `npm install`. This directory is generated automatically and is excluded from the Git repository.
+
+8. **Configuration Files**
+   - `package.json`: Defines the Node.js project, the application dependencies and the npm scripts used to start the application.
+   - `package-lock.json`: Records the exact versions of the installed npm dependencies to ensure reproducible installations.
+   - `.gitignore`: Prevents generated directories such as `node_modules` and `uploads` from being included in the Git repository.
+   - `README.md`: Contains the project description, implemented features, installation and execution instructions, file descriptions, demonstration video and team participation information.
+
+9. **Client-side JavaScript**
+
+   - `public/js/albumForm.js`: Handles the shared album creation and editing form. It validates fields using HTML constraints and custom JavaScript rules, checks album-name availability through AJAX, manages cover-image previews, removal and drag-and-drop, and submits the form asynchronously with loading feedback and Bootstrap error dialogs.
+   - `public/js/detailApp.js`: Provides interactive behavior on the album detail page. It creates songs through AJAX, loads inline song-editing and deletion-confirmation fragments, previews and saves song edits, removes songs and albums asynchronously, validates song fields and duplicate titles, and updates the page without a full reload where applicable.
+   - `public/js/homeApp.js`: Implements infinite scrolling on the album listing page. It detects when the user reaches the bottom of the album grid, requests additional album markup from the server, appends it to the existing list, and displays a loading spinner while preventing overlapping requests.
+
+  
+
+
+
+### Demonstration video
+()
+
+### Eric Vela Pérez
+  * **Description:** To finish the project, I ended my work on the homepage by adding the infine scroll with AJAX both when loading new albums on the landing page and when the search query returned more albums than the screen could show. I've also made the edit form appear dynamically when editing a song in the specific position the song is in. To sum it all up, I've also created the custom loading spinner
+<img src="./public/resources/assets/spinner.gif" width="20" height="20"> (a scratched record) and implemented it correctly everytime the app waits for a server response, serving as a visual cue that the app is in fact loading the requested content.
+
+  * **5 most important Commits:**
+      * [Added firs version of infinite scroll to homepage with ajax](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/97bf4bc01ceb8c55cada983e835fa7d12b61a9b4)
+      * [Finished Infite Scroll on home page by adding spinner](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/c28a385124a955ea7c9607ad704b73f8171f70ee)
+      * [Added ajax infinte scroll also when filtering genre](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/c2fe9de42af3572459d8607b0742a3df37c0194d)
+      * [Added dynamic Song Edit Form on song spot with ajax](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/1774ac5ffafad8281c0dc8d9016c07eb7c391f15)
+      * [Added remaining spinners when saving changes and confirming song edit](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/6bbf8ef09c288fc41a511659d8b064eabf3ca0f0)
+  * **Files I worked on:**
+      *  [homeApp.js](public/js/homeApp.js)
+      *  [detailApp.js](public/js/detailApp.js)
+      *  [router.js](src/router.js)
+      *  [home.html](views/home.html)
+      *  [editSong.html](views/editSong.html)
+
+### Sofía Gómez García
+  * **Description:** 
+
+  * **5 most important Commits:**
+      * [Made final changes in detail to make buttons work, made css work in detail](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/683ec7e45c26ad28ef474b6b3027525aee8e5599)
+      * [Made confirmation page for edit page](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/cfabd6e221dc615242bc57734f2f956eab05cefa)
+      * [Made confirm deleta page in each song](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/4ecc8f534ab1e45f5cddc52a6866e397cdcabc67)
+      * [Made edit work](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/1e70934ada0e23b4c514db59b2ccd9b954bbb0cb)
+      * [Made changes in router detail so it checks if the data is valid](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/7ec0e9c6ee8c20a64e7f5ae80abe3de63a79dd5d)
+  * **Files I worked on:**
+    *  [Detail page](detail.html)
+    *  [Edit song page](editsong.html)
+    *  [confirm edit song page](confirmeditsong.html)
+    *  [confirm delete song page](confirmdeletesong.html)
+    *  [Styles](styles.css)
+
+### Adrienn Brinza
+  * **Description:** 
+              
+  * **5 most important Commits:**
+       * [Validations finished](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/f1e864d004baf174e07b1be5be84bb01c9e33549)
+      * [Conecting form whit mongodb](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/e95c6a4ad2c96bd34a17315c8920f8aeb068dfcb)
+      * [Added edit configuration por new element](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/37c07dc4041187cc963e76b57a4a9a7cf577be7a)
+      * [Finished conections](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/0ee96ec9f78a0289a83a4f9d206525e419e1432a)
+      * [Merge branch 'main' of https://github.com/CodeURJC-FW-2026-27/webapp15](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/4fe653989df0954834b48fc5757669960e4190ba)
+
+  * **Files I worked on:**
+    *  [new_element_page](new_element.html)
+    *  [message_page](message.html)
+    *  [router.js](router.js)
+    *  [app.js](app.js)
+    *  [detail page](detail.html)
