@@ -301,7 +301,7 @@ The data's categorization will be primarily organised as follows:
       *  [editSong.html](views/editSong.html)
 
 ### Sofía Gómez García
-  * **Description:** To finish my project, the detail page, I've worked on adding the songs dinamically with AJAX, made the confirmations to edit and delete the songs and made the songs be deleted dinamically. I've also added two more albums and worked on the alerts shown in the detail page whenever something goes wrong with the forms. Finally, I also made the demonstration video showing the changes made.
+  * **Description:** To finish my project, the detail page, I've worked on adding the songs dinamically with AJAX, made the confirmations to edit and delete the songs and made the songs be deleted dinamically. I've also added two more albums and worked on the alerts shown in the detail page whenever something goes wrong with the forms. Along with that, I made the form show form some errors below each field while creating or editing a song in the album. Finally, I also made the demonstration video showing the changes made.
 
   * **5 most important Commits:**
       * [Finished reviewing every AJAX request](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/9972c257e5e8ecc167785fbffe2da20d012b680e)
