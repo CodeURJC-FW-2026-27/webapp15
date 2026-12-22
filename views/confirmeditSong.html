@@ -17,13 +17,19 @@
         <tr><td style="color:white">Runtime</td><td style="color:white">{{old.runtime}}</td><td style="color:white">{{new.runtime}}</td></tr>
       </table>
 
-      <form class="confirmEditForm">
+      <form id="confirmEdit" class="confirmEditForm">
         <input type="hidden" name="title" value="{{new.title}}">
         <input type="hidden" name="bpm" value="{{new.bpm}}">
         <input type="hidden" name="runtime" value="{{new.runtime}}">
         <button type="submit" class="btn btn-primary">Confirm and save</button>
         <button type="button" class="btn btn-secondary backToEdit">Back to edit</button>
       </form>
+
+      <div id="spinnerConfirmEdit" class="hidden" style="text-align: center; margin: 3% 0 3% -75%">
+        <img id="spinner" src="/resources/assets/spinner.gif" alt="Loading...">
+      </div>
+
+
     </div>
   </div>
 </section>
