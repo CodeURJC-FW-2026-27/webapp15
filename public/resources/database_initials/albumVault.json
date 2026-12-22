@@ -118,5 +118,16 @@
       "leadSingle": "https://www.youtube.com/embed/qgFNCy6u4UQ",
       "releaseDate": "12-06-2026",
       "description": "Wishbone Deluxe is the deluxe version of Conan Gray's fourth studio album, Wishbone. It was released through Republic Records, and features additional tracks that expand on the themes of heartbreak and self-discovery explored in the original album. The deluxe edition showcases Gray's growth as an artist and his ability to craft introspective lyrics and catchy melodies."
-    }
+    },
+
+     {
+      "name":"Inter Shibuya - La Mafia",
+      "lowerCaseName": "inter shibuya - la mafia",
+      "author": "Feid",
+      "genre": "reggaeton",
+      "cover": "inter_shibuya.jpg",
+      "leadSingle": "https://www.youtube.com/embed/u9Dpk5R_Qmw?si=cds-PHAZEXWD0oov",
+      "releaseDate": "20-08-2021",
+      "description": "Feid's fourth studio album blends classic trap and heartfelt melodies in a 15-track trip inspired by Tokyo's Shibuya crossing"
+     } 
   ]

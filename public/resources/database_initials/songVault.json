@@ -964,5 +964,95 @@
   "runtime":"3:48",
   "bpm":"77",
   "album":"Wishbone Deluxe"
+},
+{ 
+  "title": "Coroné", 
+  "runtime": "2:43", 
+  "bpm": "84", 
+  "album": "Inter Shibuya - La Mafia"
+},
+{ 
+  "title": "Chimbita", 
+  "runtime": "2:36", 
+  "bpm": "93", 
+  "album": "Inter Shibuya - La Mafia" 
+},
+{ 
+   "title": "Tengo Fe",
+   "runtime": "2:26", 
+   "bpm": "80", 
+   "album": "Inter Shibuya - La Mafia" 
+},
+{ 
+   "title": "Como Cuando",
+   "runtime": "2:43", 
+   "bpm": "84",
+   "album": "Inter Shibuya - La Mafia" 
+},
+{ 
+   "title": "Jordan IV", 
+   "runtime": "2:43", 
+   "bpm": "83",
+   "album": "Inter Shibuya - La Mafia" 
+},
+{ 
+   "title": "Fumeteo", 
+   "runtime": "2:15",
+   "bpm": "94",
+   "album": "Inter Shibuya - La Mafia"
+},
+{ 
+   "title": "Purrito Apa", 
+   "runtime": "2:31", 
+   "bpm": "111",
+   "album": "Inter Shibuya - La Mafia" 
+},
+{
+   "title": "XXXX", 
+   "runtime": "1:58", 
+   "bpm": "82", 
+   "album": "Inter Shibuya - La Mafia" 
+},
+{
+   "title": "Ferxxo VI",
+   "runtime": "1:42",
+   "bpm": "75",
+   "album": "Inter Shibuya - La Mafia"
+},
+{
+   "title": "Hulu", 
+   "runtime": "2:01",
+   "bpm": "88", 
+   "album": "Inter Shibuya - La Mafia" 
+},
+{
+   "title": "Hectol", 
+   "runtime": "2:40", 
+   "bpm": "90", 
+   "album": "Inter Shibuya - La Mafia" 
+},
+{
+   "title": "El Padrino", 
+   "runtime": "2:49", 
+   "bpm": "88", 
+   "album": "Inter Shibuya - La Mafia" 
+},
+{ 
+   "title": "Te Mata", 
+   "runtime": "1:53", 
+   "bpm": "85", 
+   "album": "Inter Shibuya - La Mafia"
+},
+{
+   "title": "14 De Febrero", 
+   "runtime": "2:38", 
+   "bpm": "86", 
+   "album": "Inter Shibuya - La Mafia" 
+},
+{
+   "title": "Si Tú Supieras", 
+   "runtime": "3:16", 
+   "bpm": "88", 
+   "album": "Inter Shibuya - La Mafia" 
 }
 ]
