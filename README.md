@@ -284,7 +284,7 @@ The data's categorization will be primarily organised as follows:
 ()
 
 ### Eric Vela Pérez
-  * **Description:** 
+  * **Description:** To finish the project, I ended my work on the homepage by adding the infine scroll with AJAX both when loading new albums on the landing page and when the search query returned more albums than the screen could show. I've also made the edit form appear dynamically when editing a song in the specific position the song is in. To sum it all up, I've also created the custom loading spinner (a scratched record) and implemented it correctly everytime the app waits for a server response, serving as a visual cue that the app is in fact loading the requested content.
 
   * **5 most important Commits:**
       * [Changed Header and Footer to be generated with mustache partials](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/9772786b1d80d86542fe98da3071be61e81b33f5)
