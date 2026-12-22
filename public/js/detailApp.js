@@ -15,42 +15,40 @@ songVault.addEventListener('submit', (e) => {
 
 //form to add new song to album
 async function processNewSong(event) {
-    event.preventDefault(); 
+  event.preventDefault(); 
 
-    //const spinner = document.getElementById(`spinnerContainer${event}`);
-    //spinner.classList.remove('hidden');
+  const spinner = document.getElementById(`spinnerAddForm`);
+  const addForm = document.getElementById('addSongForm');
 
-    const errors = getFormErrors(event.target);
-    if (errors.length) {
-      showErrorDialog(errors);
-      return;
-    }
 
-    const formData = new FormData(event.target);
-    const response = await fetch(`/processNewSong/${id}`, {
-      method: "POST",
-      body: new URLSearchParams(formData),
-   })
+  const errors = getFormErrors(event.target);
+  if (errors.length) {
+    showErrorDialog(errors);
+    return;
+  }
+
+  addForm.classList.add('hidden');
+  spinner.classList.remove('hidden');
+
+  const formData = new FormData(event.target);
+  const response = await fetch(`/processNewSong/${id}`, {
+    method: "POST",
+    body: new URLSearchParams(formData),
+  })
 
    if (!response.ok) {
     showErrorDialog(await readErrorMessage(response, 'Song with same title already exists'));
     return;
   }
-   const newSongData = await response.json();
-songVault.appendChild(buildSongItem(newSongData));
+  const newSongData = await response.json();
+  songVault.appendChild(buildSongItem(newSongData));
 
-//spinner.classList.add('hidden');
+  addForm.classList.remove('hidden');
+  spinner.classList.add('hidden');
 
 event.target.reset();
 }
-//**********************************************************************************************************
-/* <button type="button" class="btn btn-primary" onclick = "loadDeleteConfirmFragment(`{{_id}}`, `{{title}}`)">
-                                            <a>Delete</a>
-                                        </button>*/
 
-/* <button type="submit" class="btn btn-primary" onclick= "loadEditForm(`{{_id}}`, `{{title}}`)">
-                                            Edit
-                                        </button>   */
 
 //edit song hide and show
 async function loadEditForm (songId, songTitle) {  
