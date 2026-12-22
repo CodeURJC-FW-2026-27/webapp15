@@ -317,18 +317,18 @@ The data's categorization will be primarily organised as follows:
     *  [Styles](styles.css)
 
 ### Adrienn Brinza
-  * **Description:** 
+  * **Description:** For this last practice I added client-side validation with Bootstrap, showing the errors below each field and a real-time AJAX check. Also, i changed the create and edit routes so that they answer with JSON instead of rendering a new page, and i made the form submit with AJAX, showing a spinner while waiting and a Bootstrap modal with the errors returned by the server. I also implemented the image preview, the option to remove the selected image and replace the image for an empty image when in the edition an image is deleted. Finally, i added the AJAX deletion of an album from the detail page, with a confirmation modal and a spinner, and a new example album so that the infinite scroll has enough data to show three pages. 
               
   * **5 most important Commits:**
-       * [Validations finished](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/f1e864d004baf174e07b1be5be84bb01c9e33549)
-      * [Conecting form whit mongodb](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/e95c6a4ad2c96bd34a17315c8920f8aeb068dfcb)
-      * [Added edit configuration por new element](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/37c07dc4041187cc963e76b57a4a9a7cf577be7a)
-      * [Finished conections](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/0ee96ec9f78a0289a83a4f9d206525e419e1432a)
-      * [Merge branch 'main' of https://github.com/CodeURJC-FW-2026-27/webapp15](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/4fe653989df0954834b48fc5757669960e4190ba)
+      * [album create/edit return json and more changes](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/5784217e797aaadbf2116a0328f01e7ff7dfb996)
+      * [Change new element](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/6e291aa4d6203c50fae3f0dc08eb393f5edbf2b8)
+      * [Add bootstrap error dialog](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/4c27d0cd20a92ba6b74da7a3015ae8ed1220a4ad)
+      * [Finished validations for new element page, added delete button function and message and more changes](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/eea86d564d808a1d9c425f78b8e97c8d42fdb6c8)
+      * [Changed cover for white cover when is deleted](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/44df22d043ad79f023597ddd623c2b210a712e34)
 
   * **Files I worked on:**
-    *  [new_element_page](new_element.html)
-    *  [message_page](message.html)
-    *  [router.js](router.js)
-    *  [app.js](app.js)
-    *  [detail page](detail.html)
+    *  [albumForm.js](public/js/albumForm.js)
+    *  [new_element.html](views/new_element.html)
+    *  [router.js](src/router.js)
+    *  [albumHandler.js](src/albumHandler.js)
+    *  [errorModal.html](views/errorModal.html)
