@@ -281,7 +281,7 @@ The data's categorization will be primarily organised as follows:
 
 
 ### Demonstration video
-()
+(https://youtu.be/osicH24vwF8)
 
 ### Eric Vela Pérez
   * **Description:** To finish the project, I ended my work on the homepage by adding the infine scroll with AJAX both when loading new albums on the landing page and when the search query returned more albums than the screen could show. I've also made the edit form appear dynamically when editing a song in the specific position the song is in. To sum it all up, I've also created the custom loading spinner (a scratched record) and implemented it correctly everytime the app waits for a server response, serving as a visual cue that the app is in fact loading the requested content.
@@ -300,20 +300,20 @@ The data's categorization will be primarily organised as follows:
       *  [editSong.html](views/editSong.html)
 
 ### Sofía Gómez García
-  * **Description:** 
+  * **Description:** To finish my project, the detail page, I've worked on adding the songs dinamically with AJAX, made the confirmations to edit and delete the songs and made the songs be deleted dinamically. I've also added two more albums and worked on the alerts shown in the detail page whenever something goes wrong with the forms. Finally, I also made the demonstration video showing the changes made.
 
   * **5 most important Commits:**
-      * [Made final changes in detail to make buttons work, made css work in detail](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/683ec7e45c26ad28ef474b6b3027525aee8e5599)
-      * [Made confirmation page for edit page](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/cfabd6e221dc615242bc57734f2f956eab05cefa)
-      * [Made confirm deleta page in each song](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/4ecc8f534ab1e45f5cddc52a6866e397cdcabc67)
-      * [Made edit work](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/1e70934ada0e23b4c514db59b2ccd9b954bbb0cb)
-      * [Made changes in router detail so it checks if the data is valid](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/7ec0e9c6ee8c20a64e7f5ae80abe3de63a79dd5d)
+      * [Finished reviewing every AJAX request](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/9972c257e5e8ecc167785fbffe2da20d012b680e)
+      * [Made edit button work with recently added songs and made delete button work with ajax.](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/bae3eb9243c7912d38093ce4b598097cbd86851e)
+      * [Made new song form work with ajax](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/f3c275bd2a1d0e17b279855de9cf3f0ca0000257)
+      * [Fixed error messages](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/3b17a88a08692d932d4e00406fa5475bd2aabe13)
+      * [started changing some validations in add song form](https://github.com/CodeURJC-FW-2026-27/webapp15/commit/77d7fc1174726a358695967bd74cd9b6233a46a3)
   * **Files I worked on:**
     *  [Detail page](detail.html)
-    *  [Edit song page](editsong.html)
-    *  [confirm edit song page](confirmeditsong.html)
-    *  [confirm delete song page](confirmdeletesong.html)
-    *  [Styles](styles.css)
+    *  [Edit song page](detailApp.js)
+    *  [router](router.js)
+    *  [confirm edit song](confirmeditSong.html)
+    *  [confirm delete song](deleteconfirmFragment.html)
 
 ### Adrienn Brinza
   * **Description:** 
