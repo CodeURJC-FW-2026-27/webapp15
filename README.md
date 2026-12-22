@@ -331,3 +331,5 @@ The data's categorization will be primarily organised as follows:
     *  [router.js](router.js)
     *  [app.js](app.js)
     *  [detail page](detail.html)
+
+![Loading Spinner](./public/resources/assets/spinner.gif)
