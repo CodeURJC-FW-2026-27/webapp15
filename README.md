@@ -246,6 +246,10 @@ The data's categorization will be primarily organised as follows:
 3. **Mustache Partials**
    - `views/header.html`: Mustache partial containing the common document structure, page header and navigation menu.
    - `views/footer.html`: Mustache partial containing the common footer and the closing elements of the HTML document.
+   - `views/albumDisplay.html`: Mustache fragment that renders album cards for the listing grid, including links to album details, cover images or a default placeholder, album names, authors and genres. It can be reused when additional albums are loaded through AJAX.
+   - `views/deleteConfirmFragment.html`: Small HTML fragment that asks the user to confirm deletion of a specific song and provides confirm and cancel buttons for the inline deletion flow.
+   - `views/errorModal.html`: Reusable Bootstrap modal for displaying errors returned by the server or detected during client-side operations. Its error list is populated dynamically by JavaScript.
+   - `views/message.html`: General-purpose Mustache message page that displays a configurable title, message and navigation links, wrapped in the shared header and footer partials.
  
 5. **Public Resources**
    - `public/css/styles.css`: Contains the common application styles, responsive design rules and custom Bootstrap modifications.
@@ -265,6 +269,16 @@ The data's categorization will be primarily organised as follows:
    - `package-lock.json`: Records the exact versions of the installed npm dependencies to ensure reproducible installations.
    - `.gitignore`: Prevents generated directories such as `node_modules` and `uploads` from being included in the Git repository.
    - `README.md`: Contains the project description, implemented features, installation and execution instructions, file descriptions, demonstration video and team participation information.
+
+9. **Client-side JavaScript**
+
+   - `public/js/albumForm.js`: Handles the shared album creation and editing form. It validates fields using HTML constraints and custom JavaScript rules, checks album-name availability through AJAX, manages cover-image previews, removal and drag-and-drop, and submits the form asynchronously with loading feedback and Bootstrap error dialogs.
+   - `public/js/detailApp.js`: Provides interactive behavior on the album detail page. It creates songs through AJAX, loads inline song-editing and deletion-confirmation fragments, previews and saves song edits, removes songs and albums asynchronously, validates song fields and duplicate titles, and updates the page without a full reload where applicable.
+   - `public/js/homeApp.js`: Implements infinite scrolling on the album listing page. It detects when the user reaches the bottom of the album grid, requests additional album markup from the server, appends it to the existing list, and displays a loading spinner while preventing overlapping requests.
+
+  
+
+
 
 ### Demonstration video
 ()
